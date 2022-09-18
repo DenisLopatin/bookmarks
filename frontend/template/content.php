@@ -1,0 +1,29 @@
+<?php
+    /**
+     * @var $page - current page
+     * @var $scripts - array of js scripts for the page
+     */
+?>
+
+<?php require_once 'include/head.php' ?>
+
+<body class="bg-dark text-light">
+
+    <div class="root d-flex flex-column vh-100">
+
+        <?php require_once 'include/header.php' ?>
+
+        <main class="container mt-5 mb-5">
+            <?php require_once __DIR__ . '\\..\\pages\\' . $page ?>
+        </main>
+
+        <?php require_once 'include/footer.php' ?>
+
+    </div>
+
+    <?php if (!empty($scripts)): ?>
+        <?php foreach ($scripts as $url): ?>
+            <script src="<?= $url ?>"></script>
+        <?php endforeach; ?>
+    <?php endif; ?>
+</body>

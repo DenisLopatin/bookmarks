@@ -1,0 +1,22 @@
+{
+    "name": "denis/bookmarks",
+    "type": "project",
+    "description": "Simple webapp for bookmarks and web-catalog of site",
+    "license": [true],
+    "authors": [
+        {
+            "name": "Denis",
+            "email": "www.denis-lopatin@yandex.ru"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Core\\": "backend\\core\\",
+            "Errors\\": "backend\\errors\\",
+            "Controllers\\": "backend\\mvc\\controllers",
+            "Models\\": "backend\\mvc\\models",
+            "Views\\": "backend\\mvc\\views",
+            "Router\\": "backend\\router"
+        }
+    }
+}
