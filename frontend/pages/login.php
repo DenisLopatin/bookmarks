@@ -1,5 +1,5 @@
 <div class="row d-flex justify-content-center">
-    <form class="col-12 col-lg-6" method="post" action="login">
+    <form class="col-12 col-lg-6" method="post" action="/login">
         <div class="text-end">
             <a class="text-decoration-none text-info" href="/recover">Забыли пароль?</a>
         </div>

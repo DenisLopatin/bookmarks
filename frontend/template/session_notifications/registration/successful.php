@@ -3,7 +3,7 @@
         <div class="col-12">
             <div class="alert bg-success" role="alert">
                 <p class="mb-0">
-                    Вы успешно зарегистрировались на сайте <?= $_SESSION['user']['name'] . ' ' . $_SESSION['user']['surname'] ?>
+                    Вы успешно зарегистрировались на сайте <?= $_SESSION['user']['fullname'] ?>
                 </p>
                 <p class="mb-0">
                     Подтвердите ваш адрес электронной почты и получите полный доступ к приложению!

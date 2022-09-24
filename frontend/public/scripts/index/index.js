@@ -6,10 +6,10 @@ function startPageScrips() {
 }
 
 function showNotificationAlert(event) {
-    event.preventDefault();
     const target = event?.target;
 
     if (target.tagName === 'A' && target.pathname === '/confirm-email') {
+        event.preventDefault();
         alertManager(
             'Подтвердите аккаунт',
             'Подтвердите ваш адрес электронной почты и получите полный доступ к приложению. Это займет меньше минуты',

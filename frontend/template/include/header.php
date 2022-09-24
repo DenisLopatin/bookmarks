@@ -23,7 +23,7 @@
         </button>
         <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarTogglerDemo01">
             <h1 class="m-0 d-flex align-items-center">
-                <a class="navbar-brand ff-header" href="#">
+                <a class="navbar-brand ff-header" href="/">
                     <i class="bi bi-bookmarks"></i>
                     Bookmarks
                 </a>

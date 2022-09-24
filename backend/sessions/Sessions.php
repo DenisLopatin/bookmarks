@@ -5,6 +5,7 @@ namespace Sessions;
 final class Sessions
 {
     use RegistrationSessions;
+    use LoginSessions;
     use LogoutSessions;
 
     public function set(string $key, string|array $value): void

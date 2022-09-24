@@ -32,16 +32,17 @@ final class RegistrationModel extends Model
             redirect($_SERVER['REQUEST_URI']);
         }
 
-        $userFromDatabase = $this->database->selectUserByUserEmail($this->userEnteredEmail);
+        $user_from_database = $this->database->selectUserByUserEmail($this->userEnteredEmail);
 
-        if (empty($userFromDatabase)) {
+        if (empty($user_from_database)) {
             $this->createAccount();
             redirect();
         }
 
-        $userID = $userFromDatabase['userID'];
-        $user_email_is_verified = $userFromDatabase['email_verify'];
-        $email_verify_date = $userFromDatabase['email_verify_date'];
+        $user_data_from_database = $this->database->selectUserDataByUserID($user_from_database['id']);
+        $userID = $user_from_database['id'];
+        $user_email_is_verified = $user_data_from_database['email_verify'];
+        $email_verify_date = $user_data_from_database['email_verify_date'];
 
         if ($user_email_is_verified) {
             $this->sessions->set(

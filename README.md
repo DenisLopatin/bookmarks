@@ -30,6 +30,11 @@ _Registration information_
     $_SESSION['registration_successfull'] - registration was successful
     $_SESSION['registration_data'] - [ array with the entered data for the form ]
 
+_Login information_
+
+    $_SESSION['login_failed'] - reason
+    $_SESSION['login_successful'] - reason
+
 _User information_
 
     $_SESSION['user']['id'] - user id

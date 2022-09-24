@@ -27,5 +27,27 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/login' => [
+            'controller' => 'Login',
+            'action' => 'index',
+            'page' => 'login.php',
+            'meta' => [
+                'title' => 'Bookmarks | Страница авторизации',
+                'description' => 'Авторизуйтесь на сайте и продолжите пользоваться приложением',
+                'keywords' => 'bookmarks, авторизация',
+            ],
+            'scripts' => [],
+        ],
+        '/logout' => [
+            'controller' => 'Logout',
+            'action' => 'index',
+            'page' => 'logout.php',
+            'meta' => [
+                'title' => 'Bookmarks | Страница выхода',
+                'description' => 'Уход с сайта',
+                'keywords' => 'bookmarks',
+            ],
+            'scripts' => [],
+        ],
     ];
 }
