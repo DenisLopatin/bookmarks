@@ -49,5 +49,16 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/email-verify' => [
+            'controller' => 'EmailVerify',
+            'action' => 'index',
+            'page' => 'verify.php',
+            'meta' => [
+                'title' => 'Bookmarks | Страница верификации',
+                'description' => 'Верификация адреса электронной почты',
+                'keywords' => 'bookmarks',
+            ],
+            'scripts' => [],
+        ],
     ];
 }

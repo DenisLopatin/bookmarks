@@ -2,7 +2,7 @@
 
 namespace DatabaseTrait\users\insert;
 
-trait UserTableInsert
+trait UsersTableInsert
 {
     public function insertUser(string $name, string $surname, string $email, string $password): bool
     {

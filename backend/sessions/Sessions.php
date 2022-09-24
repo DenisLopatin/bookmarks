@@ -7,6 +7,7 @@ final class Sessions
     use RegistrationSessions;
     use LoginSessions;
     use LogoutSessions;
+    use EmailVerifySessions;
 
     public function set(string $key, string|array $value): void
     {

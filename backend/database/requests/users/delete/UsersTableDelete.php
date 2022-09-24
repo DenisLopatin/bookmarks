@@ -2,7 +2,7 @@
 
 namespace DatabaseTrait\users\delete;
 
-trait UserTableDelete
+trait UsersTableDelete
 {
     public function deleteUserByID(string $id): bool
     {

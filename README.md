@@ -35,6 +35,11 @@ _Login information_
     $_SESSION['login_failed'] - reason
     $_SESSION['login_successful'] - reason
 
+_Email verify information_
+
+    $_SESSION['email_verify_successful'] - email verify has been completed
+    $_SESSION['email_verify_failed'] - email verify has been failed
+
 _User information_
 
     $_SESSION['user']['id'] - user id
