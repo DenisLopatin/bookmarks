@@ -2,7 +2,7 @@
     "name": "denis/bookmarks",
     "type": "project",
     "description": "Simple webapp for bookmarks and web-catalog of site",
-    "license": [true],
+    "license": [ true ],
     "authors": [
         {
             "name": "Denis",
@@ -13,10 +13,20 @@
         "psr-4": {
             "Core\\": "backend\\core\\",
             "Errors\\": "backend\\errors\\",
+            "Database\\": "backend\\database\\",
+            "DatabaseTrait\\": "backend\\database\\requests\\",
+            "Validator\\": "backend\\validator",
+            "Sessions\\": "backend\\sessions",
             "Controllers\\": "backend\\mvc\\controllers",
             "Models\\": "backend\\mvc\\models",
             "Views\\": "backend\\mvc\\views",
             "Router\\": "backend\\router"
         }
+    },
+    "require": {
+        "vlucas/valitron": "^1.4",
+        "ext-mysqli": "*",
+        "ext-openssl": "*",
+        "ext-mbstring": "*"
     }
 }

@@ -1,5 +1,5 @@
 <div class="row d-flex justify-content-center">
-    <form class="col-12 col-lg-6" method="post" action="registration">
+    <form class="col-12 col-lg-6" method="post" action="/registration">
         <div class="mb-3">
             <label for="name" class="form-label">Имя</label>
             <input

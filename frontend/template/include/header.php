@@ -2,6 +2,10 @@
     /**
      * @var $page - current page
      */
+
+    $disabled = empty($_SESSION['email_confirmed']) ? 'disabled' : '';
+    $user_auth = isset($_SESSION['user_is_auth']);
+    $email_confirmed = isset($_SESSION['email_confirmed']);
 ?>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-warning">
@@ -25,8 +29,6 @@
                 </a>
             </h1>
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ff-info">
-                <?php $disabled = empty($_SESSION['user_is_auth']) ? 'disabled' : '' ?>
-                <?php $user_auth = isset($_SESSION['user_is_auth']) ?>
                 <li class="nav-item">
                     <a
                             class="<?= $page === 'index.php' ? 'nav-link active' : 'nav-link' ?>"
@@ -42,7 +44,7 @@
                     >
                         Закладки
                     </a>
-                    <?php if ($user_auth): ?>
+                    <?php if ($email_confirmed): ?>
                         <span class="badge bg-primary ms-2 ms-lg-0 cssanimation heartbeatSlow">5</span>
                     <?php endif; ?>
                 </li>
@@ -53,7 +55,7 @@
                     >
                         Заметки
                     </a>
-                    <?php if ($user_auth): ?>
+                    <?php if ($email_confirmed): ?>
                         <span class="badge bg-info ms-2 ms-lg-0 cssanimation heartbeatSlow">15</span>
                     <?php endif; ?>
                 </li>
@@ -73,7 +75,7 @@
                     >
                         Каталог
                     </a>
-                    <?php if ($user_auth): ?>
+                    <?php if ($email_confirmed): ?>
                         <span class="badge bg-purple ms-2 ms-lg-0 cssanimation heartbeatSlow">178</span>
                     <?php endif; ?>
                 </li>

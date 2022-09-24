@@ -1,7 +1,10 @@
 <?php
 
 namespace Router;
+use Database\Database;
 use Errors\ShowErrorPage;
+use Sessions\Sessions;
+use Validator\Validator;
 
 final class Router extends Routes {
     private static string $currentPage;
@@ -27,7 +30,7 @@ final class Router extends Routes {
 
     private static function getMVC(array $mvc): void
     {
-        $model = new $mvc['model']();
+        $model = new $mvc['model'](new Database(), new Validator(), new Sessions());
         $view = new $mvc['view']();
         self::transferControlToController(new $mvc['controller']($model, $view));
     }

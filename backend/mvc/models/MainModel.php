@@ -2,7 +2,4 @@
 
 namespace Models;
 
-class MainModel extends Model
-{
-
-}
+final class MainModel extends Model {}

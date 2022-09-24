@@ -2,7 +2,7 @@
 
 namespace Views;
 
-class View
+final class View
 {
     public function render(string $page, array $meta, array $scripts): void
     {

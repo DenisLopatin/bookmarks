@@ -4,5 +4,5 @@ namespace Controllers;
 
 class Controller
 {
-    public function __construct(protected $modal, protected $view) {}
+    public function __construct(protected $model, protected $view) {}
 }

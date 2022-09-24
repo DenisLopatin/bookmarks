@@ -104,6 +104,20 @@
     font-size: 10rem;
 }
 
+/* width modifications */
+
+@media screen AND (max-width: 1200px) {
+    .w-xl-50 {
+        width: 50%!important;
+    }
+}
+
+@media screen AND (max-width: 576px) {
+    .w-sm-100 {
+        width: 100%!important;
+    }
+}
+
 /* remove animation on phone or tablet */
 
 @media screen AND (max-width: 800px) {

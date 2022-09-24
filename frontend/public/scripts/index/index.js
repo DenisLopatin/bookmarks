@@ -1,45 +1,41 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const heading = document.querySelector('[data-animation="heading"]');
-    const userName = document.querySelector('[data-animation="username"]');
+document.addEventListener('DOMContentLoaded', startPageScrips);
+
+function startPageScrips() {
+    showAnimations();
+    document.addEventListener('click', showNotificationAlert);
+}
+
+function showNotificationAlert(event) {
+    event.preventDefault();
+    const target = event?.target;
+
+    if (target.tagName === 'A' && target.pathname === '/confirm-email') {
+        alertManager(
+            'Подтвердите аккаунт',
+            'Подтвердите ваш адрес электронной почты и получите полный доступ к приложению. Это займет меньше минуты',
+            'Мы выслали инструкции на тот адрес, который был указан вами при регистрации',
+            'danger',
+        );
+    }
+}
+
+function showAnimations() {
+    setTimeout(() =>
+        document.querySelector('[data-animation="heading"]').classList.remove('opacity-0'), 400
+    );
+    addAnimation('[data-animation="username"]', 'blurIn', 400);
+    addAnimation('[data-animation="first-block"]', 'rotateInLeft', 1000);
+    addAnimation('[data-animation="second-block"]', 'rollFromBottom', 1250);
+    addAnimation('[data-animation="third-block"]', 'rollFromTop', 1500);
+    addAnimation('[data-animation="forth-block"]', 'rotateXIn', 1750);
+    addAnimation('[data-animation="bottom-block"]', 'pushRelease', 2000);
+}
+
+function addAnimation(selector, animationName, timeout) {
+    const element = document.querySelector(selector);
 
     setTimeout(() => {
-        heading.classList.remove('opacity-0');
-        userName.classList.add('blurIn');
-        userName.classList.remove('opacity-0');
-    }, 400);
-
-    const firstBlock = document.querySelector('[data-animation="first-block"]');
-
-    setTimeout(() => {
-        firstBlock.classList.add('rotateInLeft');
-        firstBlock.classList.remove('opacity-0');
-    }, 1000);
-
-    const secondBlock = document.querySelector('[data-animation="second-block"]');
-
-    setTimeout(() => {
-        secondBlock.classList.add('rollFromBottom');
-        secondBlock.classList.remove('opacity-0');
-    }, 1250);
-
-    const thirdBlock = document.querySelector('[data-animation="third-block"]');
-
-    setTimeout(() => {
-        thirdBlock.classList.add('rollFromTop');
-        thirdBlock.classList.remove('opacity-0');
-    }, 1500);
-
-    const forthBlock = document.querySelector('[data-animation="forth-block"]');
-
-    setTimeout(() => {
-        forthBlock.classList.add('rotateXIn');
-        forthBlock.classList.remove('opacity-0');
-    }, 1750);
-
-    const bottomBlock = document.querySelector('[data-animation="bottom-block"]');
-
-    setTimeout(() => {
-        bottomBlock.classList.add('pushRelease');
-        bottomBlock.classList.remove('opacity-0');
-    }, 2000);
-});
+        element.classList.add(animationName);
+        element.classList.remove('opacity-0');
+    }, timeout);
+}

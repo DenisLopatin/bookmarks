@@ -1,0 +1,39 @@
+# Bookmarks
+
+Saving bookmarks of the user's Internet resources, creating notes, 
+storing important data in a secure location and an online catalog of 
+websites.
+
+This project was created using the MVC template.
+
+### Project structure information:
+
+There are 6 folders at the top level of nesting:
+
+* backend - database, controllers, routes etc...
+* frontend - template, pages, public files
+* utils - helpers for app
+* config - app configurations
+* tests - unit tests
+* vendor - composer packagist
+
+### Project Sessions information:
+
+_Main information_
+
+    $_SESSION['user_is_auth'] - user is authorized
+    $_SESSION['email_confirmed'] - user email is confirmed
+
+_Registration information_
+
+    $_SESSION['registration_failed'] - [ array with reasons ]
+    $_SESSION['registration_successfull'] - registration was successful
+    $_SESSION['registration_data'] - [ array with the entered data for the form ]
+
+_User information_
+
+    $_SESSION['user']['id'] - user id
+    $_SESSION['user']['name'] - user name
+    $_SESSION['user']['surname'] - user surname
+    $_SESSION['user']['email'] - user email
+    $_SESSION['user']['fullname'] - user fullname
