@@ -11,14 +11,14 @@
             >
         </div>
         <button
-            class="btn btn-outline-success"
+            class="btn btn-outline-success mb-2"
             type="submit"
         >
             Отправить
             <span class="badge bg-primary d-none d-sm-inline">Восстановить пароль</span>
         </button>
         <a
-            class="btn btn-outline-warning md-0 ms-md-2 mt-2 mt-md-0 d-block d-md-inline-block"
+            class="btn btn-outline-warning mb-2"
             href="/login"
         >
             Войти <span class="badge bg-danger d-none d-sm-inline">Авторизуйтесь в системе</span>

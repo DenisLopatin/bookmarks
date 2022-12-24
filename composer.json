@@ -20,7 +20,8 @@
             "Controllers\\": "backend\\mvc\\controllers",
             "Models\\": "backend\\mvc\\models",
             "Views\\": "backend\\mvc\\views",
-            "Router\\": "backend\\router"
+            "Router\\": "backend\\router",
+            "Mail\\": "backend\\mail"
         }
     },
     "require": {

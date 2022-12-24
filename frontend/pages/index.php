@@ -25,8 +25,8 @@
                 <h5 class="card-title">Закладки</h5>
                 <p class="card-text">Получить доступ к своим закладкам теперь намного проще</p>
                 <a
-                        class="btn btn-outline-primary"
-                        href="<?= $email_confirmed ? '/bookmarks' : ($user_auth ? '/confirm-email' : '/login') ?>">
+                        class="btn btn-outline-primary<?= $email_confirmed ? '' : ' disabled' ?>"
+                        href="<?= $email_confirmed ? '/bookmarks' : ($user_auth ? '/' : '/login') ?>">
                     Начать
                 </a>
             </div>
@@ -40,8 +40,8 @@
                 <h5 class="card-title">Заметки</h5>
                 <p class="card-text">Создавайте заметки. Храните и редактируйте их в приложении</p>
                 <a
-                        class="btn btn-outline-info"
-                        href="<?= $email_confirmed ? '/notes' : ($user_auth ? '/confirm-email' : '/login') ?>">
+                        class="btn btn-outline-info<?= $email_confirmed ? '' : ' disabled' ?>"
+                        href="<?= $email_confirmed ? '/notes' : ($user_auth ? '/' : '/login') ?>">
                     Начать
                 </a>
             </div>
@@ -55,8 +55,8 @@
                 <h5 class="card-title">Важное</h5>
                 <p class="card-text">Храните важные данные на Bookmarks бесплатно и безопасно</p>
                 <a
-                        class="btn btn-outline-danger"
-                        href="<?= $email_confirmed ? '/important' : ($user_auth ? '/confirm-email' : '/login') ?>">
+                        class="btn btn-outline-danger<?= $email_confirmed ? '' : ' disabled' ?>"
+                        href="<?= $email_confirmed ? '/important' : ($user_auth ? '/' : '/login') ?>">
                     Начать
                 </a>
             </div>
@@ -70,8 +70,8 @@
                 <h5 class="card-title">Каталог</h5>
                 <p class="card-text">Просматривайте интересные веб ресурсы в нашем каталоге</p>
                 <a
-                        class="btn btn-outline-purple"
-                        href="<?= $email_confirmed ? '/catalog' : ($user_auth ? '/confirm-email' : '/login') ?>">
+                        class="btn btn-outline-purple<?= $email_confirmed ? '' : ' disabled' ?>"
+                        href="<?= $email_confirmed ? '/catalog' : ($user_auth ? '/' : '/login') ?>">
                     Начать
                 </a>
             </div>

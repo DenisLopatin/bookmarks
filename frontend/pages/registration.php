@@ -58,12 +58,12 @@
                 required
             >
         </div>
-        <button type="submit" class="btn btn-outline-success">
+        <button type="submit" class="btn btn-outline-success mb-2">
             Зарегистрироваться
             <span class="badge bg-primary d-none d-sm-inline">Зарегистрируйтесь в системе</span>
         </button>
         <a
-            class="btn btn-outline-warning md-0 ms-md-2 mt-2 mt-md-0 d-block d-md-inline-block"
+            class="btn btn-outline-warning mb-2"
             href="login"
         >
             Войти <span class="badge bg-danger d-none d-sm-inline">У вас есть аккаунт?</span>
