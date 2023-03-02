@@ -71,7 +71,7 @@
                 <p class="card-text">Просматривайте интересные веб ресурсы в нашем каталоге</p>
                 <a
                         class="btn btn-outline-purple"
-                        href="<?= $email_confirmed ? '/catalog' : ($user_auth ? '/confirm-email' : '/login') ?>">
+                        href="/catalog">
                     Начать
                 </a>
             </div>

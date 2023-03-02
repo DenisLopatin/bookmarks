@@ -17,7 +17,7 @@
             <?php require_once 'session_notifications/registration/index.php' ?>
             <?php require_once 'session_notifications/login/index.php' ?>
             <?php require_once 'session_notifications/email-verify/index.php' ?>
-            <?php require_once __DIR__ . '/../pages/' . $page ?>
+            <?php require_once 'frontend/pages/' . $page ?>
         </main>
 
         <?php require_once 'include/footer.php' ?>

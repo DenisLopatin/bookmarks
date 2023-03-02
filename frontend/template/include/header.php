@@ -70,7 +70,7 @@
                 <li class="nav-item d-flex align-items-center me-lg-2 me-0 animation:hover">
 
                     <a
-                            class="<?= $page === 'notes.php' ? 'nav-link active' : 'nav-link' ?> <?= $disabled ?>"
+                            class="<?= $page === 'notes.php' ? 'nav-link active' : 'nav-link' ?>"
                             href="/catalog"
                     >
                         Каталог
