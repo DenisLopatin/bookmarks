@@ -25,7 +25,6 @@
         }
     },
     "require": {
-        "vlucas/valitron": "^1.4",
         "ext-mysqli": "*",
         "ext-openssl": "*",
         "ext-mbstring": "*"
