@@ -3,6 +3,7 @@
 namespace Router;
 use Database\Database;
 use Errors\ShowErrorPage;
+use Mail\Mail;
 use Sessions\Sessions;
 use Validator\Validator;
 
@@ -30,7 +31,7 @@ final class Router extends Routes {
 
     private static function getMVC(array $mvc): void
     {
-        $model = new $mvc['model'](new Database(), new Validator(), new Sessions());
+        $model = new $mvc['model'](new Database(), new Validator(), new Mail(), new Sessions());
         $view = new $mvc['view']();
         self::transferControlToController(new $mvc['controller']($model, $view));
     }

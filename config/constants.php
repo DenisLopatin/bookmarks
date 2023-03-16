@@ -1,6 +1,9 @@
 <?php
 
-define('TEMPLATE', dirname(__DIR__) . '/frontend/template/');
+define('TEMPLATES', dirname(__DIR__) . '/frontend/templates/');
 define('TMP', dirname(__DIR__) . '/backend/tmp/');
 const SCRIPTS = 'frontend/public/scripts/';
+const SITE_NAME = 'bookmarks.su';
+const SITE_URL = 'http://bookmarks';
+const EMAIL_IMAGE_URL = 'https://i.ibb.co/hWVV41b/bookmarks-mail-image.png';
 const DEBUG = 1;

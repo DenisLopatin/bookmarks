@@ -83,5 +83,6 @@ final class RegistrationModel extends Model
         $userID = $this->database->getMysqliObject()->insert_id;
         $this->database->insertUserData($userID, $this->createdUserVerifyToken);
         $this->sessions->successfulRegistration($userID, $this->userEnteredName, $this->userEnteredSurname, $this->userEnteredEmail);
+        $this->mail->sendRegistrationMessage($this->userEnteredEmail, $this->createdUserVerifyToken);
     }
 }

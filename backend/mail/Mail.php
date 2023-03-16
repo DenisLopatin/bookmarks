@@ -1,8 +1,30 @@
 <?php
 
-namespace mail;
+namespace Mail;
+use Symfony\Component\Mailer\Transport;
+use Symfony\Component\Mailer\Mailer;
+use Symfony\Component\Mime\Email;
 
-class Mail
+final class Mail
 {
+    private Mailer $mailer;
 
+    public function __construct() {
+        $transport = Transport::fromDsn(
+            'smtp://' . SMTP_USER . ':' . SMTP_PASSWORD . '@' . SMTP_SERVER . ':' . SMTP_PORT,
+        );
+        $this->mailer = new Mailer($transport);
+    }
+
+    final public function sendRegistrationMessage(string $addressee, string $userVerifyToken): void
+    {
+        $template = require_once TEMPLATES . '/mail/registration-email-template.php';
+        $email = (new Email())
+            ->from(SMTP_ADDRESS)
+            ->to($addressee)
+            ->subject('Добро пожаловать на сайт bookmarks.su')
+            ->html($template);
+
+        $this->mailer->send($email);
+    }
 }

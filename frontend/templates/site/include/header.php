@@ -80,6 +80,14 @@
                     <?php endif; ?>
                 </li>
             </ul>
+            <?php if ($email_confirmed): ?>
+                <a
+                    class="btn btn-outline-warning ff-info me-2"
+                    href="/profile"
+                >
+                    Профиль
+                </a>
+            <?php endif; ?>
             <a
                     class="btn btn-outline-info ff-info"
                     href="<?= isset($_SESSION['user_is_auth']) ? '/logout' : '/login' ?>"

@@ -13,7 +13,7 @@ final class ShowErrorPage
         ];
         $page = '404.php';
         $scripts = [];
-        require_once TEMPLATE . 'content.php';
+        require_once TEMPLATES . 'site/content.php';
     }
 
     public static function showErrorPageForClient(): void
@@ -25,6 +25,6 @@ final class ShowErrorPage
         ];
         $page = '500.php';
         $scripts = [];
-        require_once TEMPLATE . 'content.php';
+        require_once TEMPLATES . 'site/content.php';
     }
 }

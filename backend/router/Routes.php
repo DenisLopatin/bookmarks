@@ -14,7 +14,7 @@ class Routes
                 'description' => 'Быстрый доступ к вашим избранным сайтам, создание заметок, надежное хранение конфиденциальной информации и интернет каталог',
                 'keywords' => 'bookmarks, закладки, заметки, интернет каталог',
             ],
-            'scripts' => [ SCRIPTS . 'index\\index.js' ]
+            'scripts' => [ SCRIPTS . 'index/index.js' ]
         ],
         '/registration' => [
             'controller' => 'Registration',

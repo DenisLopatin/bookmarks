@@ -32,7 +32,8 @@ final class EmailVerifyModel extends Model
         if ($this->shouldAccountBeDeactivated($user_email_verify_date)) {
             $this->sessions->set(
                 'email_verify_failed',
-                'Вы не успели подтвердить ваш адрес электронной почты в указанное время. Ваш аккаунт был деактивирован и удален'
+                'Вы не успели подтвердить ваш адрес электронной почты в указанное время. 
+                Ваш аккаунт был деактивирован и удален'
             );
             $this->sessions->logout();
             $this->database->deleteUserDataByUserID($userID);
