@@ -5,5 +5,5 @@ define('TMP', dirname(__DIR__) . '/backend/tmp/');
 const SCRIPTS = 'frontend/public/scripts/';
 const SITE_NAME = 'bookmarks.su';
 const SITE_URL = 'http://bookmarks';
-const EMAIL_IMAGE_URL = 'https://i.ibb.co/hWVV41b/bookmarks-mail-image.png';
+const EMAIL_IMAGE_URL = 'https://i.ibb.co/BZbbd3x/bookmarks-mail-image.jpg';
 const DEBUG = 1;

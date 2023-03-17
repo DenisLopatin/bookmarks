@@ -27,7 +27,7 @@ INSERT INTO users VALUES(
     'Denis',
     'Lopatin',
     'www.denis-lopatin@yandex.ru',
-    '$2y$10$cb.WugerVuw4tAfbF0wAleWPWfdO/Gi0Mw1wRpftLS86g8bPb.ee2',
+    '$2y$10$fOA095Hit6FdHWf/zZba4OxFbBCuu3L/IYiARRUU4Rjjvq62rN4z.',
     1,
     CURRENT_TIMESTAMP
 );

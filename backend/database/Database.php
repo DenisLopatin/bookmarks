@@ -4,17 +4,25 @@ namespace Database;
 use mysqli;
 use mysqli_stmt;
 use DatabaseTrait\users\select\UsersTableSelect;
+use DatabaseTrait\user_data\select\UserDataTableSelect;
 use DatabaseTrait\users\insert\UsersTableInsert;
+use DatabaseTrait\user_data\insert\UserDataTableInsert;
 use DatabaseTrait\users\update\UsersTableUpdate;
+use DatabaseTrait\user_data\update\UserDataTableUpdate;
 use DatabaseTrait\users\delete\UsersTableDelete;
+use DatabaseTrait\user_data\delete\UserDataTableDelete;
 
-class Database
+final class Database
 {
     protected mysqli $mysqli;
     use UsersTableSelect;
+    use UserDataTableSelect;
     use UsersTableInsert;
+    use UserDataTableInsert;
     use UsersTableUpdate;
+    use UserDataTableUpdate;
     use UsersTableDelete;
+    use UserDataTableDelete;
 
     public function __construct()
     {
@@ -23,12 +31,12 @@ class Database
         );
     }
 
-    public function getMysqliObject(): mysqli
+    final public function getMysqliObject(): mysqli
     {
         return $this->mysqli;
     }
 
-    protected function select(mysqli_stmt $mysqli_stmt, array $bindParams): array
+    final protected function select(mysqli_stmt $mysqli_stmt, array $bindParams): array
     {
         $params_types = $bindParams['types'];
         $params = $bindParams['params'];

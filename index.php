@@ -1,5 +1,5 @@
 <?php
-// TODO: reset password, database, refactoring, tests
+// TODO: refactoring, tests
 use Core\App;
 use Router\Router;
 
