@@ -1,7 +1,7 @@
 <div class="row d-flex justify-content-center">
-    <form class="col-12 col-lg-6" method="post" action="/login">
+    <form class="col-12 col-lg-6" method="post" action="<?= $_SERVER['REQUEST_URI'] ?>">
         <div class="text-end">
-            <a class="text-decoration-none text-info" href="/recover">Забыли пароль?</a>
+            <a class="text-decoration-none text-info" href="/password-recover">Забыли пароль?</a>
         </div>
         <div class="mb-3">
             <label for="email" class="form-label">Электронная почта</label>
@@ -11,6 +11,7 @@
                 class="form-control"
                 id="email"
                 placeholder="Введите адрес электронной почты"
+                required
             >
         </div>
         <div class="mb-3">
@@ -21,6 +22,7 @@
                 class="form-control"
                 id="password"
                 placeholder="Введите пароль"
+                required
             >
         </div>
         <button

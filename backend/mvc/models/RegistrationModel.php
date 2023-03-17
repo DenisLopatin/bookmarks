@@ -42,7 +42,7 @@ final class RegistrationModel extends Model
         $user_data_from_database = $this->database->selectUserDataByUserID($user_from_database['id']);
         $userID = $user_from_database['id'];
         $user_email_is_verified = $user_data_from_database['email_verify'];
-        $email_verify_date = $user_data_from_database['email_verify_date'];
+        $user_email_verify_date = $user_data_from_database['email_verify_date'];
 
         if ($user_email_is_verified) {
             $this->sessions->set(
@@ -51,7 +51,7 @@ final class RegistrationModel extends Model
             redirect($_SERVER['REQUEST_URI']);
         }
 
-        if ($this->shouldAccountBeReleased($email_verify_date)) {
+        if ($this->shouldAccountBeReleased($user_email_verify_date)) {
             $this->database->deleteUserDataByUserID($userID);
             $this->database->deleteUserByID($userID);
             $this->createAccount();

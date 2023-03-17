@@ -60,5 +60,27 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/password-recover' => [
+            'controller' => 'PasswordRecover',
+            'action' => 'index',
+            'page' => 'password-recover.php',
+            'meta' => [
+                'title' => 'Bookmarks | Страница сброса пароля',
+                'description' => 'Сброс пароля',
+                'keywords' => 'bookmarks',
+            ],
+            'scripts' => [],
+        ],
+        '/changing-password' => [
+            'controller' => 'ChangingPassword',
+            'action' => 'index',
+            'page' => 'changing-password.php',
+            'meta' => [
+                'title' => 'Bookmarks | Страница восстановления пароля',
+                'description' => 'Восстановление пароля',
+                'keywords' => 'bookmarks',
+            ],
+            'scripts' => [],
+        ],
     ];
 }

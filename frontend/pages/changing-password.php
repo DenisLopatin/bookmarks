@@ -8,6 +8,7 @@
                 class="form-control"
                 id="password"
                 placeholder="Введите новый пароль"
+                required
             >
         </div>
         <div class="mb-3">
@@ -18,6 +19,7 @@
                 class="form-control"
                 id="password_repeat"
                 placeholder="Повторите пароль"
+                required
             >
         </div>
         <button
@@ -27,5 +29,12 @@
             Применить
             <span class="badge bg-primary d-none d-sm-inline">Сменить пароль</span>
         </button>
+        <?php if (isset($_GET['token'])): ?>
+            <input
+                type="hidden"
+                name="token"
+                value="<?= $_GET['token'] ?>"
+            >
+        <?php endif; ?>
     </form>
 </div>

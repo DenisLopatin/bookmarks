@@ -18,11 +18,23 @@ final class Mail
 
     final public function sendRegistrationMessage(string $addressee, string $userVerifyToken): void
     {
-        $template = require_once TEMPLATES . '/mail/registration-email-template.php';
+        $template = require_once TEMPLATES . '/mail/password-recover-email-template.php';
         $email = (new Email())
             ->from(SMTP_ADDRESS)
             ->to($addressee)
             ->subject('Добро пожаловать на сайт bookmarks.su')
+            ->html($template);
+
+        $this->mailer->send($email);
+    }
+
+    final public function sendPasswordRecoverMessage(string $addressee, string $passwordRecoverToken): void
+    {
+        $template = require_once TEMPLATES . '/mail/password-recover-email-template.php';
+        $email = (new Email())
+            ->from(SMTP_ADDRESS)
+            ->to($addressee)
+            ->subject('Восстановление пароля на сайте bookmarks.su')
             ->html($template);
 
         $this->mailer->send($email);

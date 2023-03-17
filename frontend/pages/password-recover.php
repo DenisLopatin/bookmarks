@@ -1,5 +1,5 @@
 <div class="row d-flex justify-content-center">
-    <form class="col-12 col-lg-6" method="post" action="recover">
+    <form class="col-12 col-lg-6" method="post" action="<?= $_SERVER['REQUEST_URI'] ?>">
         <div class="mb-3">
             <label for="email" class="form-label">Ваша электронная почта</label>
             <input
@@ -8,6 +8,7 @@
                 class="form-control"
                 id="email"
                 placeholder="Введите адрес электронной почты"
+                required
             >
         </div>
         <button

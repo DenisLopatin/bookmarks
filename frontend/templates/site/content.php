@@ -17,6 +17,8 @@
             <?php require_once 'session_notifications/registration/index.php' ?>
             <?php require_once 'session_notifications/login/index.php' ?>
             <?php require_once 'session_notifications/email-verify/index.php' ?>
+            <?php require_once 'session_notifications/password-recover/index.php' ?>
+            <?php require_once 'session_notifications/changing-password/index.php' ?>
             <?php require_once 'frontend/pages/' . $page ?>
         </main>
 

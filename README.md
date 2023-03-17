@@ -26,19 +26,29 @@ _Main information_
 
 _Registration information_
 
-    $_SESSION['registration_failed'] - [ array with reasons ]
     $_SESSION['registration_successfull'] - registration was successful
+    $_SESSION['registration_failed'] - [ array with reasons ]
     $_SESSION['registration_data'] - [ array with the entered data for the form ]
 
 _Login information_
 
-    $_SESSION['login_failed'] - reason
     $_SESSION['login_successful'] - reason
+    $_SESSION['login_failed'] - reason
 
 _Email verify information_
 
     $_SESSION['email_verify_successful'] - email verify has been completed
     $_SESSION['email_verify_failed'] - email verify has been failed
+
+_Password recover information_
+
+    $_SESSION['password_recover_successful'] - instructions on password reset has been sent to user email
+    $_SESSION['password_recover_failed'] - reason
+
+_Changing password information_
+
+    $_SESSION['changing_password_successful'] - password has been changed
+    $_SESSION['changing_password_failed'] - reason
 
 _User information_
 
