@@ -1,5 +1,5 @@
 <?php
-// TODO: refactoring, tests
+
 use Core\App;
 use Router\Router;
 
