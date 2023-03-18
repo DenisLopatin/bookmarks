@@ -88,6 +88,12 @@
     box-shadow: 0 0 0 0.25rem #aa2ab59e;
 }
 
+/* max-content */
+
+.max-content {
+    width: max-content;
+}
+
 /* adding the start and stop of animation in navigation by hovering the mouse cursor */
 
 .animation\:hover * {

@@ -93,5 +93,16 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/sitemap' => [
+            'controller' => 'Sitemap',
+            'action' => 'index',
+            'page' => 'sitemap.php',
+            'meta' => [
+                'title' => 'Bookmarks | Карта сайта',
+                'description' => 'Карта сайта приложения bookmarks.su',
+                'keywords' => 'карта сайта',
+            ],
+            'scripts' => [],
+        ],
     ];
 }
