@@ -104,5 +104,16 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/feedback' => [
+            'controller' => 'Feedback',
+            'action' => 'index',
+            'page' => 'feedback.php',
+            'meta' => [
+                'title' => 'Bookmarks | Обратная связь',
+                'description' => 'Страница обратной связи приложения bookmarks.su',
+                'keywords' => 'обратная связь',
+            ],
+            'scripts' => [],
+        ],
     ];
 }

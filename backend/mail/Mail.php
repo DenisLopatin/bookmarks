@@ -39,4 +39,16 @@ final class Mail implements IMail
 
         $this->mailer->send($email);
     }
+
+    final public function sendFeedbackMessage(string $addressee, string $theme, string $message): void
+    {
+        $template = require_once TEMPLATES . '/mail/feedback-email-template.php';
+        $email = (new Email())
+            ->from(SMTP_ADDRESS)
+            ->to($addressee)
+            ->subject('Сообщение с сайта bookmarks.su')
+            ->html($template);
+
+        $this->mailer->send($email);
+    }
 }

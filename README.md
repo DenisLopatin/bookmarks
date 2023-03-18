@@ -50,6 +50,11 @@ _Changing password information_
     $_SESSION['changing_password_successful'] - password has been changed
     $_SESSION['changing_password_failed'] - reason
 
+_Feedback information_
+
+    $_SESSION['feedback_successful'] - message has been sent
+    $_SESSION['feedback_failed'] - reason
+
 _User information_
 
     $_SESSION['user']['id'] - user id
