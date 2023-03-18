@@ -5,14 +5,14 @@ use DateTime;
 
 final class EmailVerifyModel extends Model
 {
-    public function isUserEmailVerified(): void
+    final public function isUserEmailVerified(): void
     {
         if ($this->sessions->get('email_confirmed')) {
             redirect();
         }
     }
 
-    public function emailVerify($queryParam): void
+    final public function emailVerify($queryParam): void
     {
         $verify_token = $queryParam['token'] ?? '';
 
@@ -45,7 +45,7 @@ final class EmailVerifyModel extends Model
         $this->prepareUserToApp($userID);
     }
 
-    protected function shouldAccountBeDeactivated(string $emailVerifyDate): bool
+    final protected function shouldAccountBeDeactivated(string $emailVerifyDate): bool
     {
         $currentTimestamp = new DateTime();
         $endOfEmailVerificationTimestamp = new DateTime($emailVerifyDate);
@@ -53,7 +53,7 @@ final class EmailVerifyModel extends Model
         return $currentTimestamp > $endOfEmailVerificationTimestamp;
     }
 
-    protected function prepareUserToApp(string $userID): void
+    final protected function prepareUserToApp(string $userID): void
     {
         $user_from_database = $this->database->selectUserByUserID($userID);
         $user_id = $user_from_database['id'];

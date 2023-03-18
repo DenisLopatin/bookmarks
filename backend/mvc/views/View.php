@@ -2,9 +2,9 @@
 
 namespace Views;
 
-final class View
+final class View implements IViews
 {
-    public function render(string $page, array $meta, array $scripts): void
+    final public function render(string $page, array $meta, array $scripts): void
     {
         require_once TEMPLATES . 'site/content.php';
     }

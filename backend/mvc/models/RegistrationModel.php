@@ -11,14 +11,14 @@ final class RegistrationModel extends Model
     private string $userEnteredPassword;
     private string $createdUserVerifyToken;
 
-    public function isAuthUser(): void
+    final public function isAuthUser(): void
     {
         if ($this->sessions->get('user_is_auth')) {
             redirect();
         }
     }
 
-    public function registrationUser(array $userRegistrationData): void
+    final public function registrationUser(array $userRegistrationData): void
     {
         $this->userEnteredName = $userRegistrationData['name'];
         $this->userEnteredSurname = $userRegistrationData['surname'];
@@ -68,7 +68,7 @@ final class RegistrationModel extends Model
         redirect($_SERVER['REQUEST_URI']);
     }
 
-    protected function shouldAccountBeReleased(string $emailVerifyDate): bool
+    final protected function shouldAccountBeReleased(string $emailVerifyDate): bool
     {
         $currentTimestamp = new DateTime();
         $endOfEmailVerificationTimestamp = new DateTime($emailVerifyDate);
@@ -76,7 +76,7 @@ final class RegistrationModel extends Model
         return $currentTimestamp > $endOfEmailVerificationTimestamp;
     }
 
-    protected function createAccount(): void
+    final protected function createAccount(): void
     {
         $password_with_hash = password_hash($this->userEnteredPassword, PASSWORD_BCRYPT);
         $this->database->insertUser($this->userEnteredName, $this->userEnteredSurname, $this->userEnteredEmail, $password_with_hash);

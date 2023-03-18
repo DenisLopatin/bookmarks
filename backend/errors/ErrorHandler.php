@@ -7,7 +7,7 @@ use Exception;
 
 final class ErrorHandler
 {
-    public static function errorHandler(int $errno, string $err_str, string $err_file, int $err_line, int $code = 500): void
+    final public static function errorHandler(int $errno, string $err_str, string $err_file, int $err_line, int $code = 500): void
     {
         ob_get_clean();
 
@@ -28,7 +28,7 @@ final class ErrorHandler
         ShowErrorPage::showErrorPageForClient();
     }
 
-    public static function exceptionHandler(Exception|Error $exception): void
+    final public static function exceptionHandler(Exception|Error $exception): void
     {
         self::errorHandler(
             $exception->getCode(),
@@ -39,7 +39,7 @@ final class ErrorHandler
         );
     }
 
-    public static function shutdownFunction(): void
+    final public static function shutdownFunction(): void
     {
         $error = error_get_last();
 

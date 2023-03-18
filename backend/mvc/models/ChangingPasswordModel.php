@@ -3,21 +3,21 @@
 namespace Models;
 use DateTime;
 
-class ChangingPasswordModel extends Model
+final class ChangingPasswordModel extends Model
 {
-    public function isUserAuth(): void
+    final public function isUserAuth(): void
     {
         if ($this->sessions->get('user_is_auth')) {
             redirect();
         }
     }
 
-    public function shouldPageBeViewed(string $token): bool
+    final public function shouldPageBeViewed(string $token): bool
     {
         return !empty($this->database->selectUserDataByPasswordRecoverToken($token));
     }
 
-    public function changePassword(array $userChangingPasswordData): void
+    final public function changePassword(array $userChangingPasswordData): void
     {
         $user_entered_password = $userChangingPasswordData['password'];
         $user_entered_password_repeat = $userChangingPasswordData['password_repeat'];
@@ -78,7 +78,7 @@ class ChangingPasswordModel extends Model
         redirect();
     }
 
-    protected function shouldPasswordRecoverTokenBeCleared(string $passwordRecoverDate): bool
+    final protected function shouldPasswordRecoverTokenBeCleared(string $passwordRecoverDate): bool
     {
         $currentTimestamp = new DateTime();
         $endOfPasswordRecoverTokenTimestamp = new DateTime($passwordRecoverDate);

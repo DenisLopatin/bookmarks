@@ -1,17 +1,17 @@
 <?php
 
 namespace Models;
-use Database\Database;
-use Mail\Mail;
-use Sessions\Sessions;
-use Validator\Validator;
+use Database\IDatabase;
+use Mail\IMail;
+use Sessions\ISessions;
+use Validator\IValidator;
 
 class Model
 {
     public function __construct(
-        protected Database $database,
-        protected Validator $validator,
-        protected Mail $mail,
-        protected Sessions $sessions,
+        protected IDatabase $database,
+        protected IValidator $validator,
+        protected IMail $mail,
+        protected ISessions $sessions,
     ) {}
 }

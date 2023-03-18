@@ -4,7 +4,7 @@ namespace Errors;
 
 final class ShowErrorPage
 {
-    public static function show404PageForClient(): void
+    final public static function show404PageForClient(): void
     {
         $meta = [
             'title' => 'Страница не найдена',
@@ -16,7 +16,7 @@ final class ShowErrorPage
         require_once TEMPLATES . 'site/content.php';
     }
 
-    public static function showErrorPageForClient(): void
+    final public static function showErrorPageForClient(): void
     {
         $meta = [
             'title' => 'Внутренняя ошибка сервера',

@@ -5,14 +5,14 @@ use DateTime;
 
 final class LoginModel extends Model
 {
-    public function isUserAuth(): void
+    final public function isUserAuth(): void
     {
         if ($this->sessions->get('user_is_auth')) {
             redirect();
         }
     }
 
-    public function loginUser(array $userLoginData): void
+    final public function loginUser(array $userLoginData): void
     {
         $user_entered_email = $userLoginData['email'];
         $user_entered_password = $userLoginData['password'];
@@ -62,7 +62,7 @@ final class LoginModel extends Model
         redirect();
     }
 
-    protected function shouldAccountBeReleased(string $emailVerifyDate): bool
+    final protected function shouldAccountBeReleased(string $emailVerifyDate): bool
     {
         $currentTimestamp = new DateTime();
         $endOfEmailVerificationTimestamp = new DateTime($emailVerifyDate);

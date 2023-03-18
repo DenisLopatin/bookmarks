@@ -1,13 +1,10 @@
 <?php
 
 namespace Core;
-use Database\Database;
-use Sessions\Sessions;
-use Valitron\Validator;
 
 final class App
 {
-    public static function init(): void
+    final public static function init(): void
     {
         session_start([ 'name' => 'bookmarks', 'cookie_httponly' => true, 'cookie_lifetime' => 604800 ]);
         error_reporting(-1);

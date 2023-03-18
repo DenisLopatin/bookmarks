@@ -3,16 +3,16 @@
 namespace Models;
 use DateTime;
 
-class PasswordRecoverModel extends Model
+final class PasswordRecoverModel extends Model
 {
-    public function isUserAuth(): void
+    final public function isUserAuth(): void
     {
         if ($this->sessions->get('user_is_auth')) {
             redirect();
         }
     }
 
-    public function resetPassword(array $userRecoverData): void
+    final public function resetPassword(array $userRecoverData): void
     {
         $user_entered_email = $userRecoverData['email'];
 
@@ -66,7 +66,7 @@ class PasswordRecoverModel extends Model
         redirect();
     }
 
-    protected function shouldPasswordRecoverTokenBeCleared(string $passwordRecoverDate): bool
+    final protected function shouldPasswordRecoverTokenBeCleared(string $passwordRecoverDate): bool
     {
         $currentTimestamp = new DateTime();
         $endOfPasswordRecoverTokenTimestamp = new DateTime($passwordRecoverDate);

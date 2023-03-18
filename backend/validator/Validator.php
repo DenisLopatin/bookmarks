@@ -2,11 +2,11 @@
 
 namespace Validator;
 
-class Validator
+final class Validator implements IValidator
 {
     use RegistrationValidator;
 
-    public function required(array $data, array $requiredFields): array
+    final public function required(array $data, array $requiredFields): array
     {
         $empty_fields = [];
 
@@ -19,27 +19,27 @@ class Validator
         return $empty_fields;
     }
 
-    public function minLength(string $fields, int $requiredLength): bool
+    final public function minLength(string $fields, int $requiredLength): bool
     {
         return mb_strlen($fields) >= $requiredLength;
     }
 
-    public function maxLength(string $fields, int $requiredLength): bool
+    final public function maxLength(string $fields, int $requiredLength): bool
     {
         return mb_strlen($fields) <= $requiredLength;
     }
 
-    public function email(string $email): bool
+    final public function email(string $email): bool
     {
         return filter_var($email, FILTER_VALIDATE_EMAIL);
     }
 
-    public function equals(string $first, string $second): bool
+    final public function equals(string $first, string $second): bool
     {
         return $first === $second;
     }
 
-    public function match(string $string, $regexp): bool
+    final public function match(string $string, $regexp): bool
     {
         preg_match($regexp, $string, $result);
 

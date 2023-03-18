@@ -4,14 +4,14 @@ namespace Sessions;
 
 trait RegistrationSessions
 {
-    public function saveUserRegistrationData(array $data): void
+    final public function saveUserRegistrationData(array $data): void
     {
         $_SESSION['registration_data']['name'] = $data['name'];
         $_SESSION['registration_data']['surname'] = $data['surname'];
         $_SESSION['registration_data']['email'] = $data['email'];
     }
 
-    public function successfulRegistration(string $userID, string $name, string $surname, string $email): void
+    final public function successfulRegistration(string $userID, string $name, string $surname, string $email): void
     {
         $_SESSION['user']['id'] = $userID;
         $_SESSION['user']['name'] = $name;

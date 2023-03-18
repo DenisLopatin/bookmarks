@@ -10,7 +10,7 @@ use Validator\Validator;
 final class Router extends Routes {
     private static string $currentPage;
 
-    public static function getRouter(string $pathToPage): void
+    final public static function getRouter(string $pathToPage): void
     {
         self::$currentPage = remove_query_params($pathToPage);
 

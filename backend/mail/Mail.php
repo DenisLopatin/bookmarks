@@ -5,7 +5,7 @@ use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mime\Email;
 
-final class Mail
+final class Mail implements IMail
 {
     private Mailer $mailer;
 

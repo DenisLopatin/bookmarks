@@ -6,7 +6,7 @@ trait RegistrationValidator
 {
     public array $registrationFailedData = [];
 
-    public function registrationUserDataValidate(array $userRegistrationData): bool
+    final public function registrationUserDataValidate(array $userRegistrationData): bool
     {
         $empty_fields = $this->required(
             $userRegistrationData,

@@ -4,7 +4,7 @@ namespace Sessions;
 
 trait LoginSessions
 {
-    public function successfulLogin(string $userID, string $name, string $surname, string $email): void
+    final public function successfulLogin(string $userID, string $name, string $surname, string $email): void
     {
         $_SESSION['user']['id'] = $userID;
         $_SESSION['user']['name'] = $name;

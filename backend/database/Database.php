@@ -12,7 +12,7 @@ use DatabaseTrait\user_data\update\UserDataTableUpdate;
 use DatabaseTrait\users\delete\UsersTableDelete;
 use DatabaseTrait\user_data\delete\UserDataTableDelete;
 
-final class Database
+final class Database implements IDatabase
 {
     protected mysqli $mysqli;
     use UsersTableSelect;

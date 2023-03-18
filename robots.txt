@@ -4,4 +4,7 @@ Disallow: /404
 Disallow: /500
 Disallow: /logout
 Disallow: /email-verify
+Disallow: /password-recover
+Disallow: /changing-password
+Disallow: /profile
 Sitemap: https://bookmarks.ru/sitemap
