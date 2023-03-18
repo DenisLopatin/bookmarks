@@ -82,5 +82,16 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/about' => [
+            'controller' => 'About',
+            'action' => 'index',
+            'page' => 'about.php',
+            'meta' => [
+                'title' => 'Bookmarks | Об авторе',
+                'description' => 'Об авторе приложения bookmarks.su',
+                'keywords' => 'об авторе, автор',
+            ],
+            'scripts' => [],
+        ],
     ];
 }

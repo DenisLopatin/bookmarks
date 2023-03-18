@@ -126,3 +126,11 @@
         opacity: 1!important;
     }
 }
+
+/* about page */
+
+.about-image {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+}
