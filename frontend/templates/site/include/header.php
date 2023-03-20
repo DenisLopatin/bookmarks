@@ -23,7 +23,7 @@
         </button>
         <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarTogglerDemo01">
             <h1 class="m-0 d-flex align-items-center">
-                <a class="navbar-brand ff-header" href="/">
+                <a class="navbar-brand p-1 ff-header" href="/">
                     <i class="bi bi-bookmarks"></i>
                     Bookmarks
                 </a>
@@ -31,7 +31,7 @@
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ff-info">
                 <li class="nav-item">
                     <a
-                            class="<?= $page === 'index.php' ? 'nav-link active' : 'nav-link' ?>"
+                            class="<?= $page === 'index.php' ? 'nav-link active not-move' : 'nav-link not-move' ?>"
                             href="/"
                     >
                         На главную
@@ -61,7 +61,7 @@
                 </li>
                 <li class="nav-item d-flex align-items-center me-lg-2 me-0 animation:hover">
                     <a
-                            class="nav-link text-warning <?= $disabled ?>"
+                            class="nav-link text-warning not-move <?= $disabled ?>"
                             href="/important"
                     >
                         Важное
@@ -70,7 +70,7 @@
                 <li class="nav-item d-flex align-items-center me-lg-2 me-0 animation:hover">
 
                     <a
-                            class="<?= $page === 'notes.php' ? 'nav-link active' : 'nav-link' ?>"
+                            class="<?= $page === 'notes.php' ? 'nav-link active not-move' : 'nav-link not-move' ?>"
                             href="/catalog"
                     >
                         Каталог

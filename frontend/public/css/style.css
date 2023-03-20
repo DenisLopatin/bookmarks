@@ -60,6 +60,31 @@
     );
 }
 
+/* navigation focus */
+
+.nav-link {
+    transition: transform 100ms;
+}
+
+.nav-link:focus,
+.navbar-brand:focus {
+    outline: none;
+    box-shadow: 0 0 2px 2px #3e4aee;
+    border-radius: 0.3rem;
+}
+
+.nav-link:focus:not(.not-move) {
+    transform: translateX(15px);
+}
+
+.badge {
+    transition: opacity 100ms;
+}
+
+.nav-link:focus + .badge {
+    opacity: 0;
+}
+
 /* add purple color */
 
 .bg-purple {
