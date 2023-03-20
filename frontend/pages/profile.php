@@ -35,7 +35,7 @@
             <button class="btn btn-outline-warning" type="submit">Применить</button>
         </form>
     </div>
-    <div class="col-12 col-md-6">
+    <div class="col-12 col-md-6 mt-md-0 mt-4">
         <div class="card bg-dark mb-4">
             <div class="card-body">
                 Добро пожаловать в ваш личный кабинет!
