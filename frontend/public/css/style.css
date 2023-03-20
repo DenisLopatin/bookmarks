@@ -72,22 +72,22 @@
         transition: transform 100ms;
     }
 
-    .nav-link:focus,
+    .nav-link:focus:not(.nav-link:hover),
     .navbar-brand:focus {
         outline: none;
         box-shadow: 0 0 2px 2px #3e4aee;
         border-radius: 0.3rem;
     }
 
-    .nav-link:focus:not(.not-move) {
+    .nav-link:focus:not(.not-move):not(.nav-link:hover) {
         transform: translateX(15px);
     }
 
     .badge {
-        transition: opacity 100ms;
+        transition: opacity 120ms;
     }
 
-    .nav-link:focus + .badge {
+    .nav-link:focus:not(.nav-link:hover) + .badge {
         opacity: 0;
     }
 }
