@@ -31,6 +31,8 @@ final class LoginModel extends Model
         $user_surname = $user_from_database['surname'];
         $user_email = $user_from_database['email'];
         $user_password = $user_from_database['password'];
+        $user_admin = $user_from_database['admin'];
+        $user_registration_date = $user_from_database['registration_date'];
         $email_verify = $user_data_from_database['email_verify'];
         $email_verify_date = $user_data_from_database['email_verify_date'];
 
@@ -42,7 +44,9 @@ final class LoginModel extends Model
         }
 
         if ($email_verify) {
-            $this->sessions->successfulLogin($userID, $user_name, $user_surname, $user_email);
+            $this->sessions->successfulLogin(
+                $userID, $user_name, $user_surname, $user_email, $user_admin, $user_registration_date
+            );
             redirect();
         }
 

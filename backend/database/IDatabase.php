@@ -14,6 +14,7 @@ interface IDatabase
     public function insertUser(string $name, string $surname, string $email, string $password): bool;
     public function insertUserData(string $userID, string $emailVerifyToken): bool;
     public function updateUserPasswordByUserID(string $userID, string $password): bool;
+    public function updateUserFullnameByUserID($userID, $name, $surname): bool;
     public function updateEmailVerifyDataByUserID(string $userID): bool;
     public function updatePasswordRecoverDataByUserID(string $userID, string $token = null, string $date = null): bool;
     public function deleteUserByID(string $id): bool;

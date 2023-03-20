@@ -20,6 +20,7 @@
             <?php require_once 'session_notifications/password-recover/index.php' ?>
             <?php require_once 'session_notifications/changing-password/index.php' ?>
             <?php require_once 'session_notifications/feedback/index.php' ?>
+            <?php require_once 'session_notifications/change_data/index.php' ?>
             <?php require_once 'frontend/pages/' . $page ?>
         </main>
 

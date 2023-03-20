@@ -1,4 +1,4 @@
-<div class="card bg-dark mb-3 cssanimation pushRelease">
+<div class="card bg-dark mb-3 cssanimation pushReleaseFromLeft">
     <div class="row g-0">
         <div class="col-md-4">
             <img

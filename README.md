@@ -55,6 +55,11 @@ _Feedback information_
     $_SESSION['feedback_successful'] - message has been sent
     $_SESSION['feedback_failed'] - reason
 
+_Change data information_
+
+    $_SESSION['change_data_successful'] - message has been sent
+    $_SESSION['change_data_failed'] - reason
+
 _User information_
 
     $_SESSION['user']['id'] - user id
@@ -62,3 +67,5 @@ _User information_
     $_SESSION['user']['surname'] - user surname
     $_SESSION['user']['email'] - user email
     $_SESSION['user']['fullname'] - user fullname
+    $_SESSION['user']['admin'] = user admin;
+    $_SESSION['user']['registration_date'] = user registration date;

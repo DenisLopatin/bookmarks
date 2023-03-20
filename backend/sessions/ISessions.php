@@ -11,6 +11,7 @@ interface ISessions
     public function saveUserRegistrationData(array $data): void;
     public function successfulRegistration(string $userID, string $name, string $surname, string $email): void;
     public function successfulEmailVerify(string $userID, string $name, string $surname, string $email): void;
-    public function successfulLogin(string $userID, string $name, string $surname, string $email): void;
+    public function successfulLogin(string $userID, string $name, string $surname, string $email, int $admin, string $regDate): void;
     public function logout(): void;
+    public function changeUserData($name, $surname): void;
 }

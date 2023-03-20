@@ -8,6 +8,7 @@ final class Sessions implements ISessions
     use LoginSessions;
     use LogoutSessions;
     use EmailVerifySessions;
+    use UserDataChangesSessions;
 
     final public function set(string $key, string|array $value): void
     {

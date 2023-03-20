@@ -115,5 +115,16 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/profile' => [
+            'controller' => 'Profile',
+            'action' => 'index',
+            'page' => 'profile.php',
+            'meta' => [
+                'title' => 'Bookmarks | Страница профиля',
+                'description' => 'Страница личного профиля на сайте bookmarks.su',
+                'keywords' => 'профиль',
+            ],
+            'scripts' => [],
+        ],
     ];
 }
