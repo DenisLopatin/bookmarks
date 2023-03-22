@@ -2,7 +2,9 @@
     <div class="row mb-5">
         <div class="col-12">
             <div class="alert bg-danger" role="alert">
-                <p class="mb-0"><?= $_SESSION['change_data_failed'] ?></p>
+                <?php foreach ($_SESSION['change_data_failed'] as $value): ?>
+                    <p class="mb-0"><?= $value ?></p>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>

@@ -126,5 +126,16 @@ class Routes
             ],
             'scripts' => [],
         ],
+        '/catalog' => [
+            'controller' => 'Catalog',
+            'action' => 'index',
+            'page' => 'catalog/catalog.php',
+            'meta' => [
+                'title' => 'Bookmarks | Каталог сайтов',
+                'description' => 'Каталог сайтов: качественные интернет ресурсы различной тематики с описанием',
+                'keywords' => 'каталог, каталог сайтов',
+            ],
+            'scripts' => [SCRIPTS . '/catalog/index.js'],
+        ],
     ];
 }

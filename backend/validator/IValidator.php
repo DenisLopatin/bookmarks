@@ -11,4 +11,5 @@ interface IValidator
     public function equals(string $first, string $second): bool;
     public function match(string $string, $regexp): bool;
     public function registrationUserDataValidate(array $userRegistrationData): bool;
+    public function nameAndSurnameValidate(string $name, string $surname): bool;
 }

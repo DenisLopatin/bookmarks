@@ -16,19 +16,8 @@ class ProfileModel extends Model {
         $new_user_name = $userChangesData['name'];
         $new_user_surname = $userChangesData['surname'];
 
-        if (!$this->validator->match($new_user_name, '/^[a-zа-яё]{2,}$/iu')) {
-            $this->sessions->set(
-                'change_data_failed',
-                'Имя пользователя должно содержать только символы латиницы и/или кириллицы'
-            );
-            redirect($_SERVER['REQUEST_URI']);
-        }
-
-        if (!$this->validator->match($new_user_surname, '/^[a-zа-яё]{2,}$/iu')) {
-            $this->sessions->set(
-                'change_data_failed',
-                'Фамилия пользователя должна содержать только символы латиницы и/или кириллицы'
-            );
+        if (!$this->validator->nameAndSurnameValidate($new_user_name, $new_user_surname)) {
+            $this->sessions->set('change_data_failed', $this->validator->userChangingFailedData);
             redirect($_SERVER['REQUEST_URI']);
         }
 

@@ -5,6 +5,7 @@ namespace Validator;
 final class Validator implements IValidator
 {
     use RegistrationValidator;
+    use ChangingUserDataValidator;
 
     final public function required(array $data, array $requiredFields): array
     {

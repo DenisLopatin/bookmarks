@@ -92,10 +92,76 @@
     }
 }
 
+/* catalog */
+
+.top-sites {
+    animation: top-sites-infinity-scroll 15s linear infinite;
+}
+
+@keyframes top-sites-infinity-scroll {
+    from {
+        transform: translateX(0);
+    } to {
+          transform: translateX(-200%);
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .top-sites {
+        animation: top-sites-infinity-scroll-tablet 15s linear infinite;
+    }
+
+    @keyframes top-sites-infinity-scroll-tablet {
+        from {
+            transform: translateX(0);
+        } to {
+            transform: translateX(-400%);
+        }
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .top-sites {
+        animation: top-sites-infinity-scroll-mobile 15s linear infinite;
+    }
+
+    @keyframes top-sites-infinity-scroll-mobile {
+        from {
+            transform: translateX(0);
+        } to {
+            transform: translateX(-800%);
+        }
+    }
+}
+
+.catalog-btn-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+@media screen and (max-width: 576px) {
+    .offcanvas-start {
+        width: 100%;
+        border-right: none;
+    }
+}
+
 /* add purple color */
 
 .bg-purple {
     background-color: #54075b !important;
+}
+
+.btn-purple {
+    color: white;
+    background-color: #54075b;
+}
+
+.btn-purple:hover {
+    color: #d107e3;
+    border-color: #54075b;
+    background-color: transparent;
 }
 
 .btn-outline-purple {
@@ -118,6 +184,12 @@
 .btn-outline-purple:focus {
     outline: 0;
     box-shadow: 0 0 0 0.25rem #aa2ab59e;
+}
+
+/* object-fit */
+
+.object-fit-cover {
+    object-fit: cover;
 }
 
 /* max-content */
