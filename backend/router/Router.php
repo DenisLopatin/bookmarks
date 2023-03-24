@@ -1,8 +1,10 @@
 <?php
 
 namespace Router;
+use Cache\Cache;
 use Database\Database;
 use Errors\ShowErrorPage;
+use ImageUpload\ImageUpload;
 use Mail\Mail;
 use Sessions\Sessions;
 use Validator\Validator;
@@ -31,7 +33,7 @@ final class Router extends Routes {
 
     private static function getMVC(array $mvc): void
     {
-        $model = new $mvc['model'](new Database(), new Validator(), new Mail(), new Sessions());
+        $model = new $mvc['model'](new Database(), new Validator(), new Mail(), new Sessions(), new Cache());
         $view = new $mvc['view']();
         self::transferControlToController(new $mvc['controller']($model, $view));
     }

@@ -1,4 +1,5 @@
 <?php
+    $captcha_color = $_SESSION['captcha_color'];
     $userName = $_SESSION['user']['fullname'] ?? 'Гость';
 
     if (mb_strlen($userName) > 12) {
@@ -42,6 +43,14 @@
                 Предложить сайт
             </button>
         <?php endif; ?>
+        <button
+            class="btn btn-outline-danger ms-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#rules_for_add_site"
+        >
+            Правила
+        </button>
     </div>
 </div>
 
@@ -227,15 +236,15 @@
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
         </div>
         <div class="offcanvas-body">
-            <form method="post" action="<?= $_SERVER['REQUEST_URI'] ?>">
+            <form method="post" action="<?= $_SERVER['REQUEST_URI'] ?>" enctype="multipart/form-data">
                 <div class="mb-3">
                     <label for="heading" class="form-label">Название сайта</label>
-                    <input type="text" class="form-control" id="heading" placeholder="Введите название сайта">
+                    <input name="heading" type="text" class="form-control" id="heading" placeholder="Введите название сайта" required>
                     <div class="form-text">Название сайта должно отражать его содержимое</div>
                 </div>
                 <div class="mb-3">
                     <label for="url" class="form-label">Адрес сайта</label>
-                    <input type="text" class="form-control" id="url" placeholder="Введите адрес сайта">
+                    <input name="url" type="text" class="form-control" id="url" placeholder="Введите адрес сайта" required>
                     <div class="form-text">
                         Введите полный адрес главной страницы сайта. Лучшим вариантом будет скопировать его из адресной строки.
                         Сайт должен использовать защищенный протокол https
@@ -243,39 +252,79 @@
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Описание сайта</label>
-                    <textarea class="form-control" id="description" placeholder="Введите описание сайта"></textarea>
+                    <textarea name="description" class="form-control" id="description" placeholder="Введите описание сайта" required></textarea>
                 </div>
-                <select class="form-select" aria-label="Выберите категорию">
-                    <option value="1">Блоги</option>
-                    <option value="2">Социальные сети</option>
-                    <option value="3">Видеохостинги</option>
-                    <option value="1">Поисковые системы</option>
-                    <option value="2">Игры</option>
-                    <option value="3">Онлайн кинотеатры</option>
-                    <option value="1">Новостные ресурсы</option>
-                    <option value="2">Развлечения</option>
-                    <option value="3">Бизнес</option>
-                    <option value="1">Интернет технологии</option>
-                    <option value="2">Доски объявлений</option>
-                    <option value="3">Искусство</option>
-                    <option value="1">Наука</option>
-                    <option value="2">Культура</option>
-                    <option value="3">Государство</option>
-                    <option value="1">Спорт</option>
-                    <option value="2">Техника</option>
-                    <option value="3">Работа</option>
-                    <option value="1">Медицина</option>
-                    <option value="2">Магазины</option>
-                    <option value="3">Образование</option>
-                    <option value="3">Прочее</option>
+                <select name="category" class="form-select" aria-label="Выберите категорию" required>
+                    <option value="blogs">Блоги</option>
+                    <option value="social-network">Социальные сети</option>
+                    <option value="video-hosting">Видеохостинги</option>
+                    <option value="search-engines">Поисковые системы</option>
+                    <option value="games">Игры</option>
+                    <option value="online-cinemas">Онлайн кинотеатры</option>
+                    <option value="news">Новостные ресурсы</option>
+                    <option value="entertainments">Развлечения</option>
+                    <option value="business">Бизнес</option>
+                    <option value="it">Интернет технологии</option>
+                    <option value="bulletin-boards">Доски объявлений</option>
+                    <option value="art">Искусство</option>
+                    <option value="science">Наука</option>
+                    <option value="culture">Культура</option>
+                    <option value="state">Государство</option>
+                    <option value="sport">Спорт</option>
+                    <option value="technic">Техника</option>
+                    <option value="work">Работа</option>
+                    <option value="medicine">Медицина</option>
+                    <option value="shops">Магазины</option>
+                    <option value="educations">Образование</option>
+                    <option value="others">Прочее</option>
                 </select>
                 <div class="mb-3 mt-3">
                     <label for="image" class="form-label">Логотип сайта</label>
-                    <input type="file" class="form-control" id="image">
+                    <input name="image" type="file" class="form-control" id="image" required>
+                    <input type="hidden" name="MAX_FILE_SIZE" value="500000" />
                     <div class="form-text">Загрузите изображение. Оно будет являться логотипом сайта</div>
+                </div>
+                <div class="mb-3">
+                    <p class="ff-text">Выберите указанный цвет:</p>
+                    <p class="h-50px bg-captcha-<?= $captcha_color ?>"></p>
+                </div>
+                <div class="btn-group d-flex mb-3 gap-3" role="group" aria-label="Выберите нужный цвет">
+                    <input type="radio" class="btn-check" name="captcha_color" id="captcha_color_1" autocomplete="off" value="blue" checked>
+                    <label class="btn btn-outline-primary h-50px" for="captcha_color_1"></label>
+
+                    <input type="radio" class="btn-check" name="captcha_color" id="captcha_color_2" autocomplete="off" value="red">
+                    <label class="btn btn-outline-danger h-50px" for="captcha_color_2"></label>
+
+                    <input type="radio" class="btn-check" name="captcha_color" id="captcha_color_3" autocomplete="off" value="green">
+                    <label class="btn btn-outline-success h-50px" for="captcha_color_3"></label>
+
+                    <input type="radio" class="btn-check" name="captcha_color" id="captcha_color_4" autocomplete="off" value="white">
+                    <label class="btn btn-outline-light h-50px" for="captcha_color_4"></label>
+
+                    <input type="radio" class="btn-check" name="captcha_color" id="captcha_color_5" autocomplete="off" value="yellow">
+                    <label class="btn btn-outline-warning h-50px" for="captcha_color_5"></label>
                 </div>
                 <button type="submit" class="btn btn-primary">Отправить</button>
             </form>
         </div>
     </div>
+
+<div class="offcanvas offcanvas-end bg-dark" tabindex="-1" id="rules_for_add_site">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Правила добавления сайта</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ol>
+            <li>Вы должны быть авторизованы в системе</li>
+            <li>Сайт необязательно должен принадлежать вам</li>
+            <li>Сайт должен поддерживать защищенный протокол https</li>
+            <li>Сайт не должен нарушать действующее законодательство РФ</li>
+            <li>Внимательно заполните поля при добавлении сайта в каталог</li>
+            <li>Действует ручная модерация, нет смысла пытаться обмануть систему</li>
+            <li>Предложенный сайт будет рассмотрен и добавлен в течение 14 дней</li>
+            <li>Вам может прийти уведомление на почту о статусе заявки</li>
+        </ol>
+    </div>
+</div>
 <?php endif; ?>

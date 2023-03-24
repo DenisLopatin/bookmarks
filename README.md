@@ -17,12 +17,22 @@ There are 6 folders at the top level of nesting:
 * tests - unit tests
 * vendor - composer packagist
 
+### Settings for php.ini
+
+    ; Maximum allowed size for uploaded files.
+    upload_max_filesize = 0.5M
+    
+    ; Must be greater than or equal to upload_max_filesize
+    post_max_size = 0.5M
+
 ### Project Sessions information:
 
 _Main information_
 
     $_SESSION['user_is_auth'] - user is authorized
     $_SESSION['email_confirmed'] - user email is confirmed
+    $_SESSION['captcha_color'] - custom color for captcha
+    $_SESSION['captcha_color_failed'] - the custom color for the captcha was entered incorrectly
 
 _Registration information_
 
