@@ -1,11 +1,12 @@
 <?php
 
 namespace Models;
+use Cache\ICache;
 use Database\IDatabase;
 use Mail\IMail;
 use Sessions\ISessions;
-use Validator\IValidator;
-use Cache\ICache;
+use Upload\contract\IUpload;
+use validator\contract\IValidator;
 
 class Model
 {
@@ -15,6 +16,7 @@ class Model
         protected IMail $mail,
         protected ISessions $sessions,
         protected ICache $cache,
+        protected IUpload $upload,
     ) {}
 
     final public function setPersonalColorForCaptcha(): void {

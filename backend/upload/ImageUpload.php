@@ -1,28 +1,31 @@
 <?php
 
-namespace ImageUpload;
-
+namespace Upload;
 use Verot\Upload\Upload;
 
 class ImageUpload extends Upload
 {
-    final public function setAttributes(string $name): bool
+    protected string $errorMessage;
+    public final function setAttributes(string $name, $convertToFormat, $minWidth = 400, $minHeight = 400): bool
     {
         $this->file_new_name_body = $name;
-        $this->image_convert = 'webp';
-        $this->image_max_width = 800;
-        $this->image_max_height = 800;
-        $this->image_min_width = 250;
-        $this->image_min_height = 250;
+        $this->image_convert = $convertToFormat;
+        $this->image_min_width = $minWidth;
+        $this->image_min_height = $minHeight;
 
         return true;
     }
 
-    final public function moveImageToCatalog(string $dirname): bool
+    public final function moveImageToCatalog(string $dirname): bool
     {
-        $path = PUBLIC_DIR . "/images/catalog/$dirname/";
+        $path = PUBLIC_DIR . "images/catalog/$dirname";
         $this->process($path);
 
-        return true;
+        if ($this->processed) {
+            return true;
+        } else {
+            $this->errorMessage = $this->error;
+            return false;
+        }
     }
 }

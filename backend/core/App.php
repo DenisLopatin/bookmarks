@@ -4,7 +4,7 @@ namespace Core;
 
 final class App
 {
-    final public static function init(): void
+    public final static function init(): void
     {
         session_start([ 'name' => 'bookmarks', 'cookie_httponly' => true, 'cookie_lifetime' => 604800 ]);
         error_reporting(-1);

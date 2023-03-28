@@ -27,7 +27,7 @@ final class RegistrationModel extends Model
         $this->createdUserVerifyToken = bin2hex(openssl_random_pseudo_bytes(100));
 
         if (!$this->validator->registrationUserDataValidate($userRegistrationData)) {
-            $this->sessions->set('registration_failed', $this->validator->registrationFailedData);
+            $this->sessions->set('registration_failed', $this->validator->getRegistrationFailedData());
             $this->sessions->saveUserRegistrationData($userRegistrationData);
             redirect($_SERVER['REQUEST_URI']);
         }

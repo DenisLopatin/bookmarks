@@ -7,4 +7,7 @@ Disallow: /email-verify
 Disallow: /password-recover
 Disallow: /changing-password
 Disallow: /profile
+Disallow: /bookmarks
+Disallow: /notes
+Disallow: /important
 Sitemap: https://bookmarks.ru/sitemap

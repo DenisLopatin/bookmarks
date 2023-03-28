@@ -1,8 +1,8 @@
 <?php
 
 use PHPUnit\Framework\TestCase;
+use validator\contract\IValidator;
 use Validator\Validator;
-use Validator\IValidator;
 
 class ValidatorTest extends TestCase
 {

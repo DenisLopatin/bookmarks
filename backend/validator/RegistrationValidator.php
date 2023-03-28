@@ -4,7 +4,7 @@ namespace Validator;
 
 trait RegistrationValidator
 {
-    public array $registrationFailedData = [];
+    private array $registrationFailedData = [];
 
     final public function registrationUserDataValidate(array $userRegistrationData): bool
     {

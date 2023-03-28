@@ -16,8 +16,8 @@ class ProfileModel extends Model {
         $new_user_name = $userChangesData['name'];
         $new_user_surname = $userChangesData['surname'];
 
-        if (!$this->validator->nameAndSurnameValidate($new_user_name, $new_user_surname)) {
-            $this->sessions->set('change_data_failed', $this->validator->userChangingFailedData);
+        if (!$this->validator->profileDataValidate($new_user_name, $new_user_surname)) {
+            $this->sessions->set('change_data_failed', $this->validator->getProfileFailedData());
             redirect($_SERVER['REQUEST_URI']);
         }
 

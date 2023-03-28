@@ -2,7 +2,10 @@
     <div class="row mb-5">
         <div class="col-12">
             <div class="alert bg-danger" role="alert">
-                <p class="mb-0"><?= $_SESSION['password_recover_failed'] ?></p>
+                <p class="mb-0">
+                    <i class="bi bi-exclamation-square me-2 mb-1 d-inline-block"></i>
+                    <?= $_SESSION['password_recover_failed'] ?>
+                </p>
             </div>
         </div>
     </div>
