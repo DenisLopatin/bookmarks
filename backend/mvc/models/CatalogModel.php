@@ -9,7 +9,7 @@ class CatalogModel extends Model
     private string $siteDescription;
     private string $siteUrl;
     private string $siteImgPathname;
-    final public function addSiteToCatalog(array $siteData): void
+    public final function addSiteToCatalog(array $siteData): void
     {
         $captcha_color = $siteData['captcha_color'];
 
@@ -38,7 +38,7 @@ class CatalogModel extends Model
         $imageName = str_replace('https://', '', $this->siteUrl);
         $upload_image->setAttributes($imageName, 'webp');
 
-        if ($upload_image->uploaded && $upload_image->moveImageToCatalog($this->siteCategory)) {
+        if ($upload_image->uploaded && $upload_image->uploadTo($this->siteCategory)) {
             $this->sessions->set('upload_successful', 'Изображение было успешно загружено');
         } else {
             $this->sessions->set('upload_failed', $upload_image->error);
@@ -46,6 +46,7 @@ class CatalogModel extends Model
         }
 
         $this->saveDataToDatabase();
+        // add upload_successful and upload_failed in template and readme
     }
 
     private function saveDataToDatabase(): void

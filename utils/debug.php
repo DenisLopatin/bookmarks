@@ -1,12 +1,18 @@
 <?php
 
-function debug(mixed $value, $die = 0): void
+function debug(mixed $value, bool|int $die = false): void
 {
     echo '<pre>';
-    var_dump($value);
+
+    if (is_array($value)) {
+        array_map('debug', $value);
+    } else {
+        var_dump($value);
+    }
+
     echo '</pre>';
 
     if ($die) {
-        die();
+        die;
     }
 }

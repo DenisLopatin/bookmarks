@@ -11,14 +11,7 @@ final class RegistrationModel extends Model
     private string $userEnteredPassword;
     private string $createdUserVerifyToken;
 
-    final public function isAuthUser(): void
-    {
-        if ($this->sessions->get('user_is_auth')) {
-            redirect();
-        }
-    }
-
-    final public function registrationUser(array $userRegistrationData): void
+    public final function registrationUser(array $userRegistrationData): void
     {
         $this->userEnteredName = $userRegistrationData['name'];
         $this->userEnteredSurname = $userRegistrationData['surname'];
@@ -32,14 +25,14 @@ final class RegistrationModel extends Model
             redirect($_SERVER['REQUEST_URI']);
         }
 
-        $user_from_database = $this->database->selectUserByUserEmail($this->userEnteredEmail);
+        $user_from_database = $this->dbCommands->usersCommands->selectUserByUserEmail($this->userEnteredEmail);
 
         if (empty($user_from_database)) {
             $this->createAccount();
             redirect();
         }
 
-        $user_data_from_database = $this->database->selectUserDataByUserID($user_from_database['id']);
+        $user_data_from_database = $this->dbCommands->userDataCommands->selectUserDataByUserID($user_from_database['id']);
         $userID = $user_from_database['id'];
         $user_email_is_verified = $user_data_from_database['email_verify'];
         $user_email_verify_date = $user_data_from_database['email_verify_date'];
@@ -51,9 +44,9 @@ final class RegistrationModel extends Model
             redirect($_SERVER['REQUEST_URI']);
         }
 
-        if ($this->shouldAccountBeReleased($user_email_verify_date)) {
-            $this->database->deleteUserDataByUserID($userID);
-            $this->database->deleteUserByID($userID);
+        if ($this->shouldDataBeCleared($user_email_verify_date)) {
+            $this->dbCommands->userDataCommands->deleteUserDataByUserID($userID);
+            $this->dbCommands->usersCommands->deleteUserByID($userID);
             $this->createAccount();
             redirect();
         }
@@ -68,21 +61,17 @@ final class RegistrationModel extends Model
         redirect($_SERVER['REQUEST_URI']);
     }
 
-    final protected function shouldAccountBeReleased(string $emailVerifyDate): bool
-    {
-        $currentTimestamp = new DateTime();
-        $endOfEmailVerificationTimestamp = new DateTime($emailVerifyDate);
-
-        return $currentTimestamp > $endOfEmailVerificationTimestamp;
-    }
-
     final protected function createAccount(): void
     {
         $password_with_hash = password_hash($this->userEnteredPassword, PASSWORD_BCRYPT);
-        $this->database->insertUser($this->userEnteredName, $this->userEnteredSurname, $this->userEnteredEmail, $password_with_hash);
-        $userID = $this->database->getMysqliObject()->insert_id;
-        $this->database->insertUserData($userID, $this->createdUserVerifyToken);
-        $this->sessions->successfulRegistration($userID, $this->userEnteredName, $this->userEnteredSurname, $this->userEnteredEmail);
+        $this->dbCommands->usersCommands->insertUser(
+            $this->userEnteredName, $this->userEnteredSurname, $this->userEnteredEmail, $password_with_hash
+        );
+        $userID = $this->dbCommands->usersCommands->getMysqliObject()->insert_id;
+        $this->dbCommands->userDataCommands->insertUserData($userID, $this->createdUserVerifyToken);
+        $this->sessions->successfulRegistration(
+            $userID, $this->userEnteredName, $this->userEnteredSurname, $this->userEnteredEmail
+        );
         $this->mail->sendRegistrationMessage($this->userEnteredEmail, $this->createdUserVerifyToken);
     }
 }

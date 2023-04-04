@@ -10,7 +10,7 @@ class FeedbackModel extends Model
         'other' => 'Другое',
     ];
 
-    final public function sendFeedback(array $userFeedbackData): void
+    public final function sendFeedback(array $userFeedbackData): void
     {
         $selectedTheme = $this->themes[$userFeedbackData['theme']];
         $feedback = $userFeedbackData['feedback'];
@@ -39,10 +39,5 @@ class FeedbackModel extends Model
             'Ваше сообщение отправлено, пожалуйста, ожидайте ответа'
         );
         redirect();
-    }
-
-    private function isUserEmailVerified(): bool
-    {
-        return $this->sessions->get('email_confirmed') !== '';
     }
 }

@@ -4,10 +4,12 @@ namespace Controllers;
 
 final class LoginController extends Controller
 {
-    final public function index(string $page, array $meta, array $scripts): void
+    public final function index(string $page, array $meta, array $scripts): void
     {
         if ($_SERVER['REQUEST_METHOD'] == 'GET') {
-            $this->model->isUserAuth();
+            if ($this->model->isUserAuth()) {
+                redirect();
+            }
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {

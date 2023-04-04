@@ -229,6 +229,25 @@
     <a href="/catalog/others" class="btn btn-outline-purple">Прочее</a>
 </div>
 
+<div class="offcanvas offcanvas-end bg-dark" tabindex="-1" id="rules_for_add_site">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Правила добавления сайта</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ol>
+            <li>Вы должны быть авторизованы в системе</li>
+            <li>Сайт необязательно должен принадлежать вам</li>
+            <li>Сайт должен поддерживать защищенный протокол https</li>
+            <li>Сайт не должен нарушать действующее законодательство РФ</li>
+            <li>Внимательно заполните поля при добавлении сайта в каталог</li>
+            <li>Действует ручная модерация, нет смысла пытаться обмануть систему</li>
+            <li>Предложенный сайт будет рассмотрен и добавлен в течение 14 дней</li>
+            <li>Вам может прийти уведомление на почту о статусе заявки</li>
+        </ol>
+    </div>
+</div>
+
 <?php if (isset($_SESSION['email_confirmed'])): ?>
     <div class="offcanvas offcanvas-start bg-dark" tabindex="-1" id="add_site">
         <div class="offcanvas-header">
@@ -308,23 +327,4 @@
             </form>
         </div>
     </div>
-
-<div class="offcanvas offcanvas-end bg-dark" tabindex="-1" id="rules_for_add_site">
-    <div class="offcanvas-header">
-        <h5 class="offcanvas-title">Правила добавления сайта</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
-    </div>
-    <div class="offcanvas-body">
-        <ol>
-            <li>Вы должны быть авторизованы в системе</li>
-            <li>Сайт необязательно должен принадлежать вам</li>
-            <li>Сайт должен поддерживать защищенный протокол https</li>
-            <li>Сайт не должен нарушать действующее законодательство РФ</li>
-            <li>Внимательно заполните поля при добавлении сайта в каталог</li>
-            <li>Действует ручная модерация, нет смысла пытаться обмануть систему</li>
-            <li>Предложенный сайт будет рассмотрен и добавлен в течение 14 дней</li>
-            <li>Вам может прийти уведомление на почту о статусе заявки</li>
-        </ol>
-    </div>
-</div>
 <?php endif; ?>

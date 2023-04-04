@@ -1,13 +1,12 @@
 <?php
 
 namespace Errors;
-
 use Error;
 use Exception;
 
 final class ErrorHandler
 {
-    final public static function errorHandler(int $errno, string $err_str, string $err_file, int $err_line, int $code = 500): void
+    public static final function errorHandler(int $errno, string $err_str, string $err_file, int $err_line, int $code = 500): void
     {
         ob_get_clean();
 
@@ -25,10 +24,10 @@ final class ErrorHandler
             TMP . 'errors\\errors.log',
         );
 
-        ShowErrorPage::showErrorPageForClient();
+        ErrorPages::showErrorPageForClient();
     }
 
-    final public static function exceptionHandler(Exception|Error $exception): void
+    public static final function exceptionHandler(Exception|Error $exception): void
     {
         self::errorHandler(
             $exception->getCode(),
@@ -39,7 +38,7 @@ final class ErrorHandler
         );
     }
 
-    final public static function shutdownFunction(): void
+    public static final function shutdownFunction(): void
     {
         $error = error_get_last();
 

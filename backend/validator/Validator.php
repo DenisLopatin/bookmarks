@@ -1,9 +1,13 @@
 <?php
 
 namespace Validator;
-use Validator\contract\IValidator;
+use Interfaces\Validation;
+use Validator\contract\DataValidator;
+use Validator\traits\CatalogValidator;
+use Validator\traits\ProfileValidator;
+use Validator\traits\RegistrationValidator;
 
-final class Validator implements IValidator
+final class Validator implements Validation, DataValidator
 {
     use RegistrationValidator;
     use ProfileValidator;

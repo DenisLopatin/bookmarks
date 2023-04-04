@@ -1,22 +1,15 @@
 <?php
 
 namespace Models;
-use DateTime;
 
 final class LoginModel extends Model
 {
-    final public function isUserAuth(): void
-    {
-        if ($this->sessions->get('user_is_auth')) {
-            redirect();
-        }
-    }
-
-    final public function loginUser(array $userLoginData): void
+    public final function loginUser(array $userLoginData): void
     {
         $user_entered_email = $userLoginData['email'];
         $user_entered_password = $userLoginData['password'];
-        $user_from_database = $this->database->selectUserByUserEmail($user_entered_email);
+        $user_from_database = $this->dbCommands->usersCommands->selectUserByUserEmail($user_entered_email);
+
 
         if (empty($user_from_database)) {
             $this->sessions->set(
@@ -25,7 +18,7 @@ final class LoginModel extends Model
             redirect($_SERVER['REQUEST_URI']);
         }
 
-        $user_data_from_database = $this->database->selectUserDataByUserID($user_from_database['id']);
+        $user_data_from_database = $this->dbCommands->userDataCommands->selectUserDataByUserID($user_from_database['id']);
         $userID = $user_from_database['id'];
         $user_name = $user_from_database['name'];
         $user_surname = $user_from_database['surname'];
@@ -50,13 +43,13 @@ final class LoginModel extends Model
             redirect();
         }
 
-        if ($this->shouldAccountBeReleased($email_verify_date)) {
+        if ($this->shouldDataBeCleared($email_verify_date)) {
             $this->sessions->set(
                 'login_failed', 'Вы не подтвердили ваш адрес электронной почты в течении 10 минут после регистрации аккаунта.
                  Ваш аккаунт был деактивирован и удален'
             );
-            $this->database->deleteUserDataByUserID($userID);
-            $this->database->deleteUserByID($userID);
+            $this->dbCommands->userDataCommands->deleteUserDataByUserID($userID);
+            $this->dbCommands->usersCommands->deleteUserByID($userID);
             redirect();
         }
 
@@ -64,13 +57,5 @@ final class LoginModel extends Model
             'login_failed', 'Адрес электронной почты не подтвержден. Подтвердите его и повторите попытку'
         );
         redirect();
-    }
-
-    final protected function shouldAccountBeReleased(string $emailVerifyDate): bool
-    {
-        $currentTimestamp = new DateTime();
-        $endOfEmailVerificationTimestamp = new DateTime($emailVerifyDate);
-
-        return $currentTimestamp > $endOfEmailVerificationTimestamp;
     }
 }

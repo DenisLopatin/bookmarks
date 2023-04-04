@@ -1,33 +1,34 @@
 <?php
 
 namespace Sessions;
+use Interfaces\Storage;
+use Sessions\contract\SessionStorage;
+use Sessions\traits\LoginSessions;
+use Sessions\traits\LogoutSessions;
+use Sessions\traits\RegistrationSessions;
+use Sessions\traits\UserDataChangesSessions;
 
-final class Sessions implements ISessions
+final class Sessions implements Storage, SessionStorage
 {
     use RegistrationSessions;
     use LoginSessions;
     use LogoutSessions;
-    use EmailVerifySessions;
     use UserDataChangesSessions;
 
-    final public function set(string $key, string|array $value): void
+    public final function set(string $key, mixed $value): bool
     {
         $_SESSION[$key] = $value;
+        return true;
     }
 
-    final public function get(string $key): string|array
+    public final function get(string $key): mixed
     {
         return $_SESSION[$key] ?? '';
     }
 
-    final public function remove(string $key): bool
+    public final function remove(string $key): bool
     {
         unset($_SESSION[$key]);
         return true;
-    }
-
-    final public function debug(): void
-    {
-        debug($_SESSION, 1);
     }
 }

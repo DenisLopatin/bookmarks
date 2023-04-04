@@ -1,9 +1,9 @@
 <?php
 
 namespace Controllers;
-use Views\IViews;
+use views\contract\Rendering;
 
 class Controller
 {
-    public function __construct(protected $model, protected IViews $view) {}
+    public function __construct(protected $model, protected Rendering $view) {}
 }

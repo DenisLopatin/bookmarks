@@ -1,27 +1,51 @@
 <?php
 
 namespace Models;
-use Cache\ICache;
-use Database\IDatabase;
-use Mail\IMail;
-use Sessions\ISessions;
-use Upload\contract\IUpload;
-use validator\contract\IValidator;
+use cache\contract\TemporaryStorage;
+use Database\commands\Commands;
+use DateTime;
+use interfaces\Storage;
+use interfaces\Validation;
+use mail\contract\SMTPMessenger;
+use Sessions\contract\SessionStorage;
+use Upload\contract\Bootstrapper;
+use validator\contract\DataValidator;
 
 class Model
 {
     public function __construct(
-        protected IDatabase $database,
-        protected IValidator $validator,
-        protected IMail $mail,
-        protected ISessions $sessions,
-        protected ICache $cache,
-        protected IUpload $upload,
+        protected Commands                   $dbCommands,
+        protected Validation & DataValidator $validator,
+        protected SMTPMessenger              $mail,
+        protected Storage & SessionStorage   $sessions,
+        protected Storage & TemporaryStorage $cache,
+        protected Bootstrapper               $upload,
     ) {}
 
-    final public function setPersonalColorForCaptcha(): void {
+    public final function isUserAuth(): bool
+    {
+        return boolval($this->sessions->get('user_is_auth'));
+    }
+
+    public final function isUserEmailVerified(): bool
+    {
+        return boolval($this->sessions->get('email_confirmed'));
+    }
+
+    public final function setPersonalColorForCaptcha(): bool
+    {
         $colors = ['green', 'red', 'blue', 'white', 'yellow'];
         $random_color = $colors[rand(0, 4)];
         $this->sessions->set('captcha_color', $random_color);
+
+        return true;
+    }
+
+    protected final function shouldDataBeCleared(string $date): bool
+    {
+        $currentTimestamp = new DateTime();
+        $endDataTimestamp = new DateTime($date);
+
+        return $currentTimestamp > $endDataTimestamp;
     }
 }

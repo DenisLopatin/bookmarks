@@ -4,7 +4,7 @@ namespace Models;
 
 final class LogoutModel extends Model
 {
-    final public function logout(): void
+    public final function logout(): void
     {
         $this->sessions->logout();
         redirect();

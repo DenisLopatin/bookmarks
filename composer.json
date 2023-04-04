@@ -26,7 +26,8 @@
             "Router\\": "backend\\router",
             "Mail\\": "backend\\mail",
             "Cache\\": "backend\\cache",
-            "Upload\\": "backend\\upload"
+            "Upload\\": "backend\\upload",
+            "Interfaces\\": "backend\\interfaces"
         }
     },
     "require": {

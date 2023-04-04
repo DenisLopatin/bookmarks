@@ -2,8 +2,10 @@
 
 namespace Router;
 use Cache\Cache;
-use Database\Database;
-use Errors\ShowErrorPage;
+use Database\commands\Commands;
+use Database\tables\user_data\UserDataTable;
+use Database\tables\users\UsersTable;
+use Errors\ErrorPages;
 use Mail\Mail;
 use Sessions\Sessions;
 use Upload\Upload;
@@ -12,14 +14,14 @@ use Validator\Validator;
 final class Router extends Routes {
     private static string $currentPage;
 
-    final public static function getRouter(string $pathToPage): void
+    public final static function getRouter(string $pathToPage): void
     {
         self::$currentPage = remove_query_params($pathToPage);
 
         if (array_key_exists(self::$currentPage, self::$routes)) {
             self::getMVC(self::getMVCNames());
         } else {
-            ShowErrorPage::show404PageForClient();
+            ErrorPages::show404PageForClient();
         }
     }
 
@@ -33,7 +35,14 @@ final class Router extends Routes {
 
     private static function getMVC(array $mvc): void
     {
-        $model = new $mvc['model'](new Database(), new Validator(), new Mail(), new Sessions(), new Cache(), new Upload());
+        $model = new $mvc['model'](
+            new Commands(new UsersTable(), new UserDataTable()),
+            new Validator(),
+            new Mail(),
+            new Sessions(),
+            new Cache(),
+            new Upload(),
+        );
         $view = new $mvc['view']();
         self::transferControlToController(new $mvc['controller']($model, $view));
     }

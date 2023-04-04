@@ -1,11 +1,12 @@
 <?php
 
 namespace Mail;
-use Symfony\Component\Mailer\Transport;
+use Mail\contract\SMTPMessenger;
 use Symfony\Component\Mailer\Mailer;
+use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mime\Email;
 
-final class Mail implements IMail
+final class Mail implements SMTPMessenger
 {
     private Mailer $mailer;
 
@@ -16,7 +17,7 @@ final class Mail implements IMail
         $this->mailer = new Mailer($transport);
     }
 
-    final public function sendRegistrationMessage(string $addressee, string $userVerifyToken): void
+    public final function sendRegistrationMessage(string $addressee, string $userVerifyToken): void
     {
         $template = require_once TEMPLATES . '/mail/password-recover-email-template.php';
         $email = (new Email())
@@ -28,7 +29,7 @@ final class Mail implements IMail
         $this->mailer->send($email);
     }
 
-    final public function sendPasswordRecoverMessage(string $addressee, string $passwordRecoverToken): void
+    public final function sendPasswordRecoverMessage(string $addressee, string $passwordRecoverToken): void
     {
         $template = require_once TEMPLATES . '/mail/password-recover-email-template.php';
         $email = (new Email())
@@ -40,7 +41,7 @@ final class Mail implements IMail
         $this->mailer->send($email);
     }
 
-    final public function sendFeedbackMessage(string $addressee, string $theme, string $message): void
+    public final function sendFeedbackMessage(string $addressee, string $theme, string $message): void
     {
         $template = require_once TEMPLATES . '/mail/feedback-email-template.php';
         $email = (new Email())

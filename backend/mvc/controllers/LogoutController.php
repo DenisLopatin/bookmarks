@@ -4,7 +4,7 @@ namespace Controllers;
 
 final class LogoutController extends Controller
 {
-    final public function index(): void
+    public final function index(): void
     {
         $this->model->logout();
     }

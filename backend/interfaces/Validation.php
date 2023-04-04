@@ -1,0 +1,13 @@
+<?php
+
+namespace Interfaces;
+
+interface Validation
+{
+    public function required(array $data, array $requiredFields): array;
+    public function minLength(string $fields, int $requiredLength): bool;
+    public function maxLength(string $fields, int $requiredLength): bool;
+    public function email(string $email): bool;
+    public function equals(string $first, string $second): bool;
+    public function match(string $string, $regexp): bool;
+}

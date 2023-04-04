@@ -4,10 +4,12 @@ namespace Controllers;
 
 class ProfileController extends Controller
 {
-    final public function index(string $page, array $meta, array $scripts): void
+    public final function index(string $page, array $meta, array $scripts): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-            $this->model->isUserEmailVerified();
+            if (!$this->model->isUserEmailVerified()) {
+                redirect();
+            }
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {

@@ -1,12 +1,12 @@
 <?php
 
 use PHPUnit\Framework\TestCase;
-use validator\contract\IValidator;
+use validator\contract\DataValidator;
 use Validator\Validator;
 
 class ValidatorTest extends TestCase
 {
-    private IValidator $validator;
+    private DataValidator $validator;
 
     public function setUp(): void
     {
