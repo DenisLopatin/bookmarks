@@ -22,14 +22,18 @@ CREATE TABLE IF NOT EXISTS user_data (
     FOREIGN KEY (userID) REFERENCES users(id)
 );
 
-INSERT INTO users VALUES(
-    1,
-    'Denis',
-    'Lopatin',
-    'www.denis-lopatin@yandex.ru',
-    '$2y$10$fOA095Hit6FdHWf/zZba4OxFbBCuu3L/IYiARRUU4Rjjvq62rN4z.',
-    1,
-    CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS catalog(
+    id INT UNSIGNED PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    category VARCHAR(30) NOT NULL,
+    heading VARCHAR(30) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    imagePath VARCHAR(255) NOT NULL,
+    url VARCHAR(255) NOT NULL,
+    date_added DATETIME DEFAULT CURRENT_TIMESTAMP,
+    adopted TINYINT NOT NULL DEFAULT 0
 );
 
+INSERT INTO users VALUES(1, 'Denis', 'Lopatin', 'www.denis-lopatin@yandex.ru', '$2y$10$fOA095Hit6FdHWf/zZba4OxFbBCuu3L/IYiARRUU4Rjjvq62rN4z.', 1, CURRENT_TIMESTAMP);
 INSERT INTO user_data VALUES(1, 1, NULL, 1, CURRENT_TIMESTAMP, NULL, NULL);
+
+INSERT INTO catalog VALUES(1, 'search-engines', 'Яндекс', 'Поисковая система №1 в России. Яндекс владеет одноимённой системой поиска в интернете, интернет-порталом и веб-службами в нескольких странах.', 'frontend/public/images/catalog/search-engines/ya.ru.webp', 'https://ya.ru', CURRENT_TIMESTAMP, 1);

@@ -1,8 +1,8 @@
 <?php
 
-namespace upload\instances;
-use interfaces\DataLoad;
-use upload\instances\contracts\FileBootstrapper;
+namespace Upload\instances;
+use Interfaces\DataLoad;
+use Upload\instances\contracts\FileBootstrapper;
 
 class FileUpload implements DataLoad, FileBootstrapper
 {

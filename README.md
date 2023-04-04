@@ -70,6 +70,16 @@ _Change data information_
     $_SESSION['change_data_successful'] - message has been sent
     $_SESSION['change_data_failed'] - reason
 
+_Upload data information_
+
+    $_SESSION['upload_successful'] - upload file has been succesfull
+    $_SESSION['upload_failed'] - reason
+
+_Site proposed information_
+
+    $_SESSION['site_was_proposed_successful'] - the site was proposed
+    $_SESSION['site_was_proposed_failed'] - reason
+
 _User information_
 
     $_SESSION['user']['id'] - user id

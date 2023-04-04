@@ -1,16 +1,17 @@
 <?php
 
 namespace Upload;
-use interfaces\DataLoad;
-use upload\instances\FileUpload;
-use upload\instances\ImageUpload;
+use Interfaces\DataLoad;
+use Upload\instances\FileUpload;
+use Upload\instances\ImageUpload;
 use Upload\contract\Bootstrapper;
-use upload\instances\contracts\FileBootstrapper;
-use upload\instances\contracts\ImageBootstrapper;
+use Upload\instances\contracts\FileBootstrapper;
+use Upload\instances\contracts\ImageBootstrapper;
+use Verot\Upload\Upload as VerotUpload;
 
 class Upload implements Bootstrapper
 {
-    public final function getImageUploadInstance(array $file): DataLoad & ImageBootstrapper
+    public final function getImageUploadInstance(array $file): DataLoad & ImageBootstrapper & VerotUpload
     {
         return new ImageUpload($file, 'ru_RU');
     }

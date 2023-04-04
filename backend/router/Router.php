@@ -3,6 +3,7 @@
 namespace Router;
 use Cache\Cache;
 use Database\commands\Commands;
+use Database\tables\catalog\CatalogTable;
 use Database\tables\user_data\UserDataTable;
 use Database\tables\users\UsersTable;
 use Errors\ErrorPages;
@@ -36,7 +37,7 @@ final class Router extends Routes {
     private static function getMVC(array $mvc): void
     {
         $model = new $mvc['model'](
-            new Commands(new UsersTable(), new UserDataTable()),
+            new Commands(new UsersTable(), new UserDataTable(), new CatalogTable()),
             new Validator(),
             new Mail(),
             new Sessions(),

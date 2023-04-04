@@ -1,8 +1,8 @@
 <?php
 
-namespace upload\instances;
-use interfaces\DataLoad;
-use upload\instances\contracts\ImageBootstrapper;
+namespace Upload\instances;
+use Interfaces\DataLoad;
+use Upload\instances\contracts\ImageBootstrapper;
 use Verot\Upload\Upload;
 
 class ImageUpload extends Upload implements DataLoad, ImageBootstrapper
