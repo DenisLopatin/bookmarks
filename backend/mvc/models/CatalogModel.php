@@ -11,6 +11,13 @@ class CatalogModel extends Model
     private string $siteDescription;
     private string $siteUrl;
     private string $siteImgPathname;
+
+    public final function setRandomSitesFromCatalog(): void
+    {
+        $random_sites = $this->dbCommands->catalogCommands->getRandomSitesForCatalog(8);
+        $this->sessions->set('random_sites', $random_sites);
+    }
+
     public final function addSiteToCatalog(array $siteData): void
     {
         $captcha_color = $siteData['captcha_color'];

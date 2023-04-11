@@ -34,6 +34,10 @@ _Main information_
     $_SESSION['captcha_color'] - custom color for captcha
     $_SESSION['captcha_color_failed'] - the custom color for the captcha was entered incorrectly
 
+_Some data_
+
+    $_SESSION['random_sites'] - rendom sites for catalog
+
 _Registration information_
 
     $_SESSION['registration_successfull'] - registration was successful

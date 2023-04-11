@@ -1,11 +1,15 @@
 <?php
 
-function debug(mixed $value, bool|int $die = false): void
+function debug(mixed $value, bool|int $die = false, $extract = false): void
 {
     echo '<pre>';
 
-    if (is_array($value)) {
-        array_map('debug', $value);
+    if ($extract) {
+        if (is_array($value)) {
+            array_map('debug', $value);
+        } else {
+            var_dump($value);
+        }
     } else {
         var_dump($value);
     }

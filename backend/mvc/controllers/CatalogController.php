@@ -10,6 +10,7 @@ class CatalogController extends Controller
             $this->model->addSiteToCatalog($_POST);
         }
 
+        $this->model->setRandomSitesFromCatalog();
         $this->model->setPersonalColorForCaptcha();
         $this->view->render($page, $meta, $scripts);
     }

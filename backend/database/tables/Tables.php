@@ -6,7 +6,7 @@ use mysqli_stmt;
 
 class Tables extends Database
 {
-    protected final function select(mysqli_stmt $mysqli_stmt, array $bindParams): array
+    protected final function select(mysqli_stmt $mysqli_stmt, array $bindParams, $first = true): array
     {
         $params_types = $bindParams['types'];
         $params = $bindParams['params'];
@@ -18,6 +18,7 @@ class Tables extends Database
             return [];
         }
 
-        return $mysqli_result->fetch_all(MYSQLI_ASSOC)[0];
+        $result = $mysqli_result->fetch_all(MYSQLI_ASSOC);
+        return $first ? $result[0] : $result;
     }
 }

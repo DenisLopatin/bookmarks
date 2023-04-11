@@ -1,4 +1,5 @@
 <?php
+    $random_sites = $_SESSION['random_sites'];
     $captcha_color = $_SESSION['captcha_color'];
     $userName = $_SESSION['user']['fullname'] ?? 'Гость';
 
@@ -54,153 +55,30 @@
     </div>
 </div>
 
-<div class="mt-5 overflow-hidden cssanimation blurIn"">
+<div class="mt-5 overflow-hidden cssanimation blurIn">
 <div class="row top-sites flex-nowrap">
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.ya.ru" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/yandex.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Поисковая система Yandex"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.google.com" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/google.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Поисковая система Google"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.kinopoisk.ru/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/kinopoisk.jpg' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Онлайн кинотеатр"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.reddit.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/reddit.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Сеть сообществ, где люди могут погрузиться в свои интересы"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://twitter.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/twitter.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Сервис микроблогов и социальная сеть"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://vk.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/vk.webp' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Социальная сеть"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://habr.com" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/habr.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Новостной блог"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.youtube.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/youtube.jpg' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Смотрите любимые видео, слушайте любимые песни, загружайте собственные ролики"
-            >
-        </a>
-    </div>
-
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.ya.ru" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/yandex.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Поисковая система Yandex"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.google.com" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/google.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Поисковая система Google"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.kinopoisk.ru/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/kinopoisk.jpg' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Онлайн кинотеатр"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.reddit.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/reddit.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Сеть сообществ, где люди могут погрузиться в свои интересы"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://twitter.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/twitter.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Сервис микроблогов и социальная сеть"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://vk.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/vk.webp' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Социальная сеть"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://habr.com" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/habr.png' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Новостной блог"
-            >
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg-3">
-        <a class="card d-block h-100 bg-dark" href="https://www.youtube.com/" tabindex="-1" target="_blank">
-            <img
-                src="<?= PUBLIC_DIR . '/images/catalog/youtube.jpg' ?>"
-                class="card-img-top h-100 object-fit-cover"
-                alt="Смотрите любимые видео, слушайте любимые песни, загружайте собственные ролики"
-            >
-        </a>
-    </div>
+    <?php foreach ($random_sites as $random_site): ?>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a class="card d-block h-100 bg-dark" href="<?= $random_site['url'] ?>" tabindex="-1" target="_blank">
+                <img
+                    src="<?= $random_site['imagePath'] ?>"
+                    class="card-img-top h-100 object-fit-cover"
+                    alt="<?= $random_site['description'] ?>"
+                >
+            </a>
+        </div>
+    <?php endforeach; ?>
+    <?php foreach ($random_sites as $random_site): ?>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a class="card d-block h-100 bg-dark" href="<?= $random_site['url'] ?>" tabindex="-1" target="_blank">
+                <img
+                    src="<?= $random_site['imagePath'] ?>"
+                    class="card-img-top h-100 object-fit-cover"
+                    alt="<?= $random_site['description'] ?>"
+                >
+            </a>
+        </div>
+    <?php endforeach; ?>
 </div>
 </div>
 
