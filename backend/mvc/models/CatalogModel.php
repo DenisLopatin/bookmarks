@@ -61,5 +61,6 @@ class CatalogModel extends Model
             'site_was_proposed_successful',
             'Сайт был успешно предложен вами. Позже будет принято решение о его добавлении в каталог',
         );
+        redirect($_SERVER['REQUEST_URI']);
     }
 }
