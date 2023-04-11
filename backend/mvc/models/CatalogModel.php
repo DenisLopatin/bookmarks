@@ -4,6 +4,8 @@ namespace Models;
 
 class CatalogModel extends Model
 {
+    const IMAGE_EXTENSION = 'webp';
+
     private string $siteCategory;
     private string $siteHeading;
     private string $siteDescription;
@@ -36,9 +38,11 @@ class CatalogModel extends Model
     private function saveImageToFileSystem(): void
     {
         $upload_image = $this->upload->getImageUploadInstance($_FILES['image']);
-        $imageName = str_replace('https://', '', $this->siteUrl);
-        $upload_image->setAttributes($imageName, 'webp');
-        $this->siteImgPathname .= "/$imageName";
+        $imageName =  preg_replace(
+            '/[^a-zа-яё.]/', '', str_replace('https://', '', $this->siteUrl),
+        );
+        $upload_image->setAttributes($imageName, self::IMAGE_EXTENSION);
+        $this->siteImgPathname .= "/$imageName" . '.' . self::IMAGE_EXTENSION;
 
         if ($upload_image->uploaded && $upload_image->uploadTo($this->siteCategory)) {
             $this->sessions->set('upload_successful', 'Изображение было успешно загружено');
