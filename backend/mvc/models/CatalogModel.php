@@ -1,5 +1,5 @@
 <?php
-// TODO: check url before insert, add additional methods to db for catalog, do search
+
 namespace Models;
 
 class CatalogModel extends Model
