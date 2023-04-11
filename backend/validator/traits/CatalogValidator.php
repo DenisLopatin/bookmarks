@@ -21,8 +21,8 @@ trait CatalogValidator
         if (!in_array($site_category, $this->allowedCategories)) {
             $this->siteFailedData[] = 'Недопустимое имя категории. Выберите категорию из списка предоставленного на сайте';
         }
-        // TODO: site must contains several words in some cases
-        if (!$this->match($site_heading, '/^[a-zа-яё0-9]{2,}$/iu')) {
+
+        if (!$this->match($site_heading, '/^[a-zа-яё0-9]{2,}(\s[a-zа-яё0-9]+)*$/iu')) {
             $this->siteFailedData[] = 'Название сайта должно содержать только символы 
             латиницы и/или кириллицы, цифры от нуля до девяти и быть не менее двух символов';
         }
