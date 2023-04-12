@@ -1,0 +1,32 @@
+{
+  "name": "bookmarks",
+  "version": "1.0.0",
+  "description": "Saving bookmarks of the user's Internet resources, creating notes, storing important data in a secure location and an online catalog of websites.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "deps": "npm ci",
+    "build": "npx webpack build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenisLopatin/bookmarks.git"
+  },
+  "author": "Denis Lopatin <www.denis-lopatin@yandex.ru>",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DenisLopatin/bookmarks/issues"
+  },
+  "homepage": "https://github.com/DenisLopatin/bookmarks#readme",
+  "devDependencies": {
+    "@babel/core": "^7.21.4",
+    "@babel/preset-env": "^7.21.4",
+    "@babel/register": "^7.21.0",
+    "babel-loader": "^9.1.2",
+    "clean-webpack-plugin": "^4.0.0",
+    "webpack": "^5.78.0",
+    "webpack-cli": "^5.0.1"
+  }
+}
