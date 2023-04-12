@@ -1,0 +1,41 @@
+.top-sites
+  animation: top-sites-infinity-scroll 15s linear infinite
+
+@keyframes top-sites-infinity-scroll
+  from
+    transform: translateX(0)
+  to
+    transform: translateX(-200%)
+
+@media screen and (max-width: 991px)
+  .top-sites
+    animation: top-sites-infinity-scroll-tablet 15s linear infinite
+
+  @keyframes top-sites-infinity-scroll-tablet
+    from
+      transform: translateX(0)
+    to
+      transform: translateX(-400%)
+
+@media screen and (max-width: 576px)
+  .top-sites
+    animation: top-sites-infinity-scroll-mobile 15s linear infinite
+
+  @keyframes top-sites-infinity-scroll-mobile
+    from
+      transform: translateX(0)
+    to
+      transform: translateX(-800%)
+
+.catalog-btn-group
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+  gap: 1rem
+
+.offcanvas-end
+  width: 600px
+
+@media screen and (max-width: 576px)
+  .offcanvas-start, .offcanvas-end
+    width: 100%
+    border-right: none
