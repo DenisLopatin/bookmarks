@@ -6,6 +6,8 @@ websites.
 
 This project was created using the MVC template.
 
+---
+
 ### Project structure information:
 
 There are 6 folders at the top level of nesting:
@@ -16,14 +18,49 @@ There are 6 folders at the top level of nesting:
 * config - app configurations
 * tests - unit tests
 * vendor - composer packagist
+* node_modules - npm packages
 
-### Settings for php.ini
+---
+
+## Getting start
+
+This project required PHP version `8.1`, Apache `2.4`, MySQL `2.6`.
+First, change the php.ini configuration. Allow all major directives if
+they are closed.
+
+#### Settings for php.ini
 
     ; Maximum allowed size for uploaded files.
     upload_max_filesize = 0.5M
     
     ; Must be greater than or equal to upload_max_filesize
     post_max_size = 0.5M
+
+Then install the composer `composer install` packages and the npm packages
+`npm ci`. After that run `npm run build` for building scripts.
+
+#### Create database
+
+You need to raise the project database locally. Backups can be 
+found in the `sql` folder.
+
+#### Change configuration information
+
+Create `.env` file and fill in the following information there:
+
+* Database setting: DB_HOSTNAME, DB_USERNAME, DB_PASSWORD, DB_DATABASE, DB_PORT
+* SMTP: SMTP_SERVER, SMTP_USER, SMTP_PASSWORD, SMTP_PORT, SMTP_ADDRESS
+* Other: SITE_URL, EMAIL_IMAGE_URL
+* Maybe something else, for example, you can track the `config` folder 
+for complete information.
+
+---
+
+### Test app
+
+All tests are located in the `tests` folder. Run `composer tests`.
+
+---
 
 ### Project Sessions information:
 
@@ -36,7 +73,7 @@ _Main information_
 
 _Some data_
 
-    $_SESSION['random_sites'] - rendom sites for catalog
+    $_SESSION['random_sites'] - random sites for catalog
 
 _Registration information_
 
