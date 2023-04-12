@@ -19,7 +19,7 @@ final class Mail implements SMTPMessenger
 
     public final function sendRegistrationMessage(string $addressee, string $userVerifyToken): void
     {
-        $template = require_once TEMPLATES . '/mail/password-recover-email-template.php';
+        $template = require_once TEMPLATES . '/mail/registration-email-template.php';
         $email = (new Email())
             ->from(SMTP_ADDRESS)
             ->to($addressee)
