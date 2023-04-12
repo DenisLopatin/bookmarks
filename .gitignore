@@ -3,3 +3,4 @@
 /node_modules
 /frontend/public/scripts/__build
 .phpunit.result.cache
+.env

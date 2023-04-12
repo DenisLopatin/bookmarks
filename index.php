@@ -6,6 +6,9 @@ use Core\App;
 use Router\Router;
 
 require_once 'vendor\autoload.php';
+
+Dotenv\Dotenv::createImmutable(__DIR__)->load();
+
 require_once 'config\constants.php';
 require_once 'config\db.config.php';
 require_once 'config\smtp.config.php';
