@@ -14,7 +14,7 @@ class Routes
                 'description' => 'Быстрый доступ к вашим избранным сайтам, создание заметок, надежное хранение конфиденциальной информации и интернет каталог',
                 'keywords' => 'bookmarks, закладки, заметки, интернет каталог',
             ],
-            'scripts' => [ SCRIPTS . '__build/homepage.js' ]
+            'scripts' => [ SCRIPTS . 'app/homepage.js' ]
         ],
         '/registration' => [
             'controller' => 'Registration',
@@ -135,7 +135,7 @@ class Routes
                 'description' => 'Каталог сайтов: качественные интернет ресурсы различной тематики с описанием',
                 'keywords' => 'каталог, каталог сайтов',
             ],
-            'scripts' => [SCRIPTS . '/__build/catalog.js'],
+            'scripts' => [SCRIPTS . '/app/catalog.js'],
         ],
     ];
 }

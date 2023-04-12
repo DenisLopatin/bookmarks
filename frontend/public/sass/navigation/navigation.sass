@@ -1,0 +1,28 @@
+.nav-link:focus,
+.navbar-brand:focus
+  outline: none
+
+@media screen and (min-width: 991px)
+  .nav-link
+    transition: transform 100ms
+
+  .nav-link:focus:not(.nav-link:hover),
+  .navbar-brand:focus
+    outline: none
+    box-shadow: 0 0 2px 2px #3e4aee
+    border-radius: 0.3rem
+
+  .nav-link:focus:not(.not-move):not(.nav-link:hover)
+    transform: translateX(15px)
+
+  .badge
+    transition: opacity 120ms
+
+  .nav-link:focus:not(.nav-link:hover) + .badge
+    opacity: 0
+
+.animation\:hover *
+  animation-play-state: paused
+
+.animation\:hover:hover *
+  animation-play-state: running

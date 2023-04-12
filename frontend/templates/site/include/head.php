@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="frontend/public/css/libs/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="frontend/public/bootstrap-icons/icons.css" />
     <link rel="stylesheet" href="frontend/public/css/libs/animation.io/cssanimation.min.css" />
-    <link rel="stylesheet" href="frontend/public/css/style.css" />
+    <link rel="stylesheet" href="frontend/public/css/styles.css" />
     <script src="frontend/public/scripts/libs/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="frontend/public/scripts/libs/animation.io/letteranimation.min.js"></script>
     <meta name="description" content="<?= $description ?>">
